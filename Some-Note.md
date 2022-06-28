@@ -1,3 +1,10 @@
+### 快速鍵
+###### 快速找到file在左側導航欄的位置
+- refer: https://stackoverflow.com/a/5801279
+```
+Right click and choose Reveal in Project Navigator or press ⇧ + ⌘ + J
+```
+
 ### Dictionary
 
 ###### 如何在Dictionary的某個key的值設為nil
