@@ -15,6 +15,12 @@ open func isConfiguration(withName configuration: String?, compatibleWithStoreMe
 
 ```
 
+```
+Both Lightweight and Standard migration techniques can be achieved automatically or manually. 
+By default with NSPersistentContainer Core Data will attempt to perform Standard 
+and then fall back to Lightweight if it can't find the needed mapping model. 
+```
+
 ### Core data
 The Core Data stack 處理與外部數據存儲的所有交互，以便您的應用程序可以專注於其業務邏輯
 
