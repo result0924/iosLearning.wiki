@@ -23,6 +23,7 @@ before we perform a migration - a process known as checkpointing:
 
 3. 從mom或metadata的identifier去取得目前的app version
 
+What is mom
 ```
 When Xcode compiles your app into its app bundle, 
 it will also compile your data models. 
