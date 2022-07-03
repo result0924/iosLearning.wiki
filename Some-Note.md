@@ -5,6 +5,13 @@
 Right click and choose Reveal in Project Navigator or press ⇧ + ⌘ + J
 ```
 
+### self vs Self
+```
+self The current value of struct  ex. 55, "hello", true
+
+Self The current type of struct   ex. Int, String, Bool
+```
+
 ### Dictionary
 
 ###### 如何在Dictionary的某個key的值設為nil
