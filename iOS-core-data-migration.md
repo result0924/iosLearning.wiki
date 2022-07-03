@@ -53,6 +53,7 @@ How to find current model version
 
 可以用NSManagedObjectModel的isConfiguration來比較差異
 
+```
 /* 
 Compares the version information in the store metadata with the entity version of a given configuration. 
 Returns NO if there are differences between the version information.  
