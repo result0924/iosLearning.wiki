@@ -53,6 +53,14 @@ How to find current model version
 
 可以用NSManagedObjectModel的isConfiguration來比較差異
 
+5. Debug
+
+```
+A useful launch argument when testing migrations is -com.apple.CoreData.MigrationDebug. When set to 1, 
+you will receive information in the console about exceptional cases as it migrates data.
+If you’re used to SQL but new to Core Data, set -com.apple.CoreData.SQLDebug to 1 to see actual SQL commands.
+```
+
 ```
 /* 
 Compares the version information in the store metadata with the entity version of a given configuration. 
@@ -90,14 +98,6 @@ The NSManagedObjectModel instance describes the data that is going to be accesse
 - persistent container ([NSPersistentContainer](https://developer.apple.com/documentation/coredata/nspersistentcontainer)).
 ```
 handles the creation of the Core Data stack and offers access to the NSManagedObjectContext as well as a number of convenience methods
-```
-
-5. Debug
-
-```
-A useful launch argument when testing migrations is -com.apple.CoreData.MigrationDebug. When set to 1, 
-you will receive information in the console about exceptional cases as it migrates data.
-If you’re used to SQL but new to Core Data, set -com.apple.CoreData.SQLDebug to 1 to see actual SQL commands.
 ```
 
 ### Refer:
