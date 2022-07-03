@@ -2,7 +2,55 @@
 1. 判斷要不要migration
  - 完全不要migration? 直接清掉資料庫重建？
  - 版本不一樣才migration? 從那一版開始migration>
+
+2. 先check WAL是否已經備份完成
+
 ```
+Since iOS 7, Core Data has used the [Write-Ahead Logging (WAL)](https://www.sqlite.org/wal.html) option on SQLite stores 
+to provide the ability to recover from crashes by allowing changes to be rolled back until the database is stable. 
+If you have ever had to perform a rollback before, the WAL approach may work a little differently from what you are expecting. 
+Rather than directly writing changes to the sqlite file and having a pre-write copy of the changes to rollback to, 
+in WAL mode the changes are first written to the sqlite-wal file and at some future date those changes are transferred to the sqlite file. 
+The sqlite-wal file is in effect an up-to-date copy of some of the data stored in the main sqlite file.
+
+The sqlite-wal and sqlite files store their data using the same structure to allow data to be transferred easily between them. 
+However, this shared structure causes issues during migration as Core Data only migrates the data stored in the sqlite file 
+to the new structure, leaving the data in the sqlite-wal file in the old structure. 
+The resulting mismatch in structure will lead to a crash when Core Data attempts to update/use data stored in the sqlite-wal file 😞 . 
+To avoid this crash, we need to force any data in the sqlite-wal file into the sqlite file 
+before we perform a migration - a process known as checkpointing:
+```
+
+3. 從mom或metadata的identifier去取得目前的app version
+
+```
+When Xcode compiles your app into its app bundle, 
+it will also compile your data models. 
+The app bundle will have at its root a .momd folder that contains .mom files. 
+MOM or Managed Object Model files are the compiled versions of .xcdatamodel files. 
+You'll have a .mom for each data model version. 
+```
+
+How to find persistent store model version?
+```
+These properties will allow you to access the current store URL and model. 
+As it turns out, there is no method in the CoreData API to ask a store for its model version.
+Instead, the easiest solution is brute force. 
+Since you've already created helper methods to check if a store is compatible with a particular model, 
+you'll simply need to iterate through all the available models until you find one that works with the store.
+```
+```
+lazy var currentModel: NSManagedObjectModel =  {   
+    // Let core data tell us which model is the current model   
+    let modelURL = NSBundle.mainBundle().URLForResource(self.modelName, withExtension:"momd")   
+    let model = NSManagedObjectModel(contentsOfURL: modelURL!)   
+    return model 
+}()
+```
+
+How to find current model version
+
+
 可以用NSManagedObjectModel的isConfiguration來比較差異
 
 /* 
@@ -43,7 +91,15 @@ The NSManagedObjectModel instance describes the data that is going to be accesse
 handles the creation of the Core Data stack and offers access to the NSManagedObjectContext as well as a number of convenience methods
 ```
 
+5. Debug
+
+```
+A useful launch argument when testing migrations is -com.apple.CoreData.MigrationDebug. When set to 1, 
+you will receive information in the console about exceptional cases as it migrates data.
+If you’re used to SQL but new to Core Data, set -com.apple.CoreData.SQLDebug to 1 to see actual SQL commands.
+```
 
 ### Refer:
 - [progressive-core-data-migration](https://williamboles.com/progressive-core-data-migration/)
 - [InitializingtheCoreDataStack](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreData/InitializingtheCoreDataStack.html)
+- [objc.io: core-data-migration](https://www.objc.io/issues/4-core-data/core-data-migration/)
