@@ -27,3 +27,7 @@ dic["aaa"] = nil
 dict.updateValue(value: nil, forKey: "aaa")
 才能正確設為nil
 ```
+
+### Refer
+[Swift array sort string](https://sarunw.com/posts/different-ways-to-sort-array-of-strings-in-swift/)
+
