@@ -18,7 +18,7 @@ Task {
 }
 
 - async、Task都能用來建立一段asynchronous的空間
-- Task之中的任務獨立於原本的synchronous空間
+- Task：在synchronous的空間建立一段Asynchronous code
 
 ＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝
 MainActor
