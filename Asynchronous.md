@@ -44,6 +44,9 @@ Task {
         uiRefresh()
     }
 }
+
+=================
+要 import _Concurrency才能使用async的code
 ```
 
 
