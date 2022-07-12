@@ -1,4 +1,6 @@
 ### 語法說明
+- import _Concurrency
+
 ```
 func download() async {
     let data = await startSync()
@@ -46,7 +48,15 @@ Task {
 }
 
 =================
-要 import _Concurrency才能使用async的code
+
+DispatchQueue.main.async {
+
+}
+Apple希望以後改為
+Task.detached { @MainActor in
+
+}
+.detached可加可不加
 ```
 
 
