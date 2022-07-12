@@ -12,6 +12,13 @@ self The current value of struct  ex. 55, "hello", true
 Self The current type of struct   ex. Int, String, Bool
 ```
 
+### Any vs AnyObject
+```
+Any: 任何類型
+AnyObject: 任何class
+Any包含的物件比AnyObject更多
+```
+
 ### Dictionary
 
 ###### 如何在Dictionary的某個key的值設為nil
