@@ -18,6 +18,10 @@ Any: 任何類型
 AnyObject: 任何class
 Any包含的物件比AnyObject更多
 ```
+### Type Casting
+- `is` 確認類型 -> return bool
+- `as?` 嘗試轉型 -> return optional
+- `as!` 強制轉型 -> 回傳對應類型
 
 ### Dictionary
 
