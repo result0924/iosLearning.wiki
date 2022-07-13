@@ -22,6 +22,7 @@ Any包含的物件比AnyObject更多
 - `is` 確認類型 -> return bool
 - `as?` 嘗試轉型 -> return optional
 - `as!` 強制轉型 -> 回傳對應類型
+- `as` Bridge from Obj-C ex.(String to NSString)
 
 ### Dictionary
 
