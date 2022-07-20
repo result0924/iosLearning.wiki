@@ -57,6 +57,13 @@ Task.detached { @MainActor in
 
 }
 .detached可加可不加
+
+=============
+@sendable: 可以安全地傳遞的內容
+意思是這裡面不會發生、一起被存取或修改的奇怪情況
+這個closure就算被多個thread同時執行也沒有關系
+在標了@sendable後、如果做了任何不安全的行為、
+XCode都是會發出警告的
 ```
 
 
