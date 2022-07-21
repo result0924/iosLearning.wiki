@@ -64,6 +64,8 @@ Task.detached { @MainActor in
 這個closure就算被多個thread同時執行也沒有關系
 在標了@sendable後、如果做了任何不安全的行為、
 XCode都是會發出警告的
+=============
+TaskGroup:會等待整個task的gruop任務都完成才會往下
 ```
 
 
