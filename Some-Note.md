@@ -48,6 +48,11 @@ dic["aaa"] = nil
 - 什麼是KeyPath
   - 不需要實例就能表示「屬性位置&類型」
   - 解釋在一個資料中，那個位置有什麼類型的東西
+- 用途：
+  - 語法糖
+  - 確保快速單純的使用
+- 寫法：\.Root.Value
+- 讀取：rootObject[keyPath: path]
 
 - literal expression
 ```
