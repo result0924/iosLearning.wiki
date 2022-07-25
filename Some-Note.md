@@ -43,6 +43,15 @@ dic["aaa"] = nil
 ### 時間相關
 - https://yourcalendricalfallacyis.com/
 
+### inout
+- [出處波肥電子報08](https://pofat.substack.com/p/08)
+
+```
+把一個掛有 didSet 的 property 丟入接受 inout 參數的方法，就算啥都沒做，didSet 仍會被觸動。
+因為 inout 本身採取的做法是複製一份出來傳給方法修改，改完後再寫回去原本的地方，所以 didSet 就被觸發了。
+一個理解原理但沒留心過的事實，從使用者的角度有點不太合乎邏輯，當留心。
+```
+
 ### Refer
 [Swift array sort string](https://sarunw.com/posts/different-ways-to-sort-array-of-strings-in-swift/)
 
