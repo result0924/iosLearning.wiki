@@ -108,4 +108,4 @@ handles the creation of the Core Data stack and offers access to the NSManagedOb
 
 
 ### Core Data Batch Insert
--[nsbatchinsertrequest](https://swiftstudent.com/2020-03-29-nsbatchinsertrequest/)
+- [nsbatchinsertrequest](https://swiftstudent.com/2020-03-29-nsbatchinsertrequest/)
