@@ -4,6 +4,10 @@
 ```
 Right click and choose Reveal in Project Navigator or press ⇧ + ⌘ + J
 ```
+###### 開比對分頁
+```
+option + k
+```
 
 ### self vs Self
 ```
