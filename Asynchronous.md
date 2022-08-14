@@ -68,6 +68,25 @@ XCode都是會發出警告的
 TaskGroup:會等待整個task的gruop任務都完成才會往下
 ```
 
+```
+- Parallel(平行執行)：在不同thread上同時執行
+- Asynchronous(非同步執行)：透過暫停在切換不同工作，讓等待時間也能進行工作
+- Concurrency：(Parallel + Asynchronous)　同一段時間中處理了多件事情
+- Concurrency 的語法都是建立在「 Task 」之上。(async let, Task, TaskGroup)
+- Task 可以設定優先度、可以被取消
+```
+
+### Structured Concurrency
+- 當整段 block 可以透過由上往下的閱讀就知道實際被執行時的順序，就是結構化的(Structured)
+
+|         | 建立方式 | 可建立的地方 | 取消方式 | 結束時間 |
+| :-----: | :-----: | :--------: | :------: | :----: |
+| 結構化 | async let<br> Task Group | 非同步的區塊中 | 自動 | 可判斷 |
+| 非結構化 | Task | 任何地方 | 手動 | 無法判斷 |
+
+- 結構化的容易從閱讀理解、能自動管理錯誤和取消。
+- 非結構化的更有彈性，可以從任何地方啟動，也能透過Task從其他地方取消任務
+
 
 ### 參考
 - [基礎非同步語法－async、await、Task 和 MainActor - Swift 新手入門](https://www.youtube.com/watch?v=s2PiL_Vte4E&ab_channel=ChaoCode)
