@@ -87,6 +87,17 @@ TaskGroup:會等待整個task的gruop任務都完成才會往下
 - 結構化的容易從閱讀理解、能自動管理錯誤和取消。
 - 非結構化的更有彈性，可以從任何地方啟動，也能透過Task從其他地方取消任務
 
+### actor
+- 確保一次只有一件事情發生、它幫我們避免的事情是data race
+- 沒有辦法確保執行的順序、沒辦法確保reentrancy
+- reentrancy這件事、是我們自已在設計程式碼時要注意的
+
+### Data Race
+- 有多個地方、存取同一筆資料、而且其中一個地方正在嘗試修改它、這樣的狀況導致資料不正確
+
+### Reentrancy
+- 這段程式碼是不是可以安全的暫停、然後在任何的時間點、重新回來
+- 所謂安全的意思、無論暫停了多久、重新回來的時候、這段程式碼所代表的意義都不會被影響
 
 ### 參考
 - [基礎非同步語法－async、await、Task 和 MainActor - Swift 新手入門](https://www.youtube.com/watch?v=s2PiL_Vte4E&ab_channel=ChaoCode)
