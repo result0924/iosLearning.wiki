@@ -73,11 +73,12 @@ TaskGroup:會等待整個task的gruop任務都完成才會往下
 - Asynchronous(非同步執行)：透過暫停在切換不同工作，讓等待時間也能進行工作
 - Concurrency：(Parallel + Asynchronous)　同一段時間中處理了多件事情
 - Concurrency 的語法都是建立在「 Task 」之上。(async let, Task, TaskGroup)
-- Task 可以設定優先度、local變數和Actor、也可以被取消
+```
+
+### Task 可以設定優先度、local變數和Actor、也可以被取消
 - Global Actor: 預設直接繼承
 - Actor: 如果有用到local變數才繼承
 - 不想繼承的話要使用Task.detached
-```
 
 ### Structured Concurrency
 - 當整段 block 可以透過由上往下的閱讀就知道實際被執行時的順序，就是結構化的(Structured)
