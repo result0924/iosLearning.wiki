@@ -22,6 +22,19 @@ Task {
 - async、Task都能用來建立一段asynchronous的空間
 - Task：在synchronous的空間建立一段Asynchronous code
 
+```
+我們要建立一個 asynchronous Code 的空間、
+我們可以用`async`這個關鍵字把它放在closure的宣告
+就可以讓這整個closure的空間變asynchronous的
+或者我們可以在任何一個地方新增一個`Task`
+那Task裡面就可以使用asynchronous的code
+然後呼叫asynchronous的方法一定要搭配`await`
+awiait並不代表現在馬上暫停、它只是明確告訴你、這裡可能會被暫停
+但實際到底會不會被暫停或暫停多久我們都不知道
+在等待asynchronous的code時要非常小心、
+因為可能有不同thread正在存取相同的變數
+```
+
 ＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝
 MainActor
 
