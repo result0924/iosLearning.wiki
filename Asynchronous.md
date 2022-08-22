@@ -120,3 +120,4 @@ TaskGroup:會等待整個task的gruop任務都完成才會往下
 - [基礎非同步語法－async、await、Task 和 MainActor - Swift 新手入門](https://www.youtube.com/watch?v=s2PiL_Vte4E&ab_channel=ChaoCode)
 - [looping with async await](https://www.biteinteractive.com/swift-5-5-asynchronous-looping-with-async-await/)
 - [async-await-combine-closures mix](https://quickbirdstudios.com/blog/async-await-combine-closures/)
+- [wwdc technical notes](https://curia.me/wwdc21-technical-notes/) 主要是看到health asynchronous的方法
