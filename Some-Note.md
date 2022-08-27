@@ -93,6 +93,15 @@ protocol SomeProtocol: Equatable {
 extension可以做的是可以在不影響現在功能的情況上、再加上更多東西
 ```
 
+### static let
+- In swift, `static let` is constant and lazy loaded.
+- https://docs.swift.org/swift-book/LanguageGuide/Properties.html
+```
+Stored type properties are lazily initialized on their first access. 
+They’re guaranteed to be initialized only once, even when accessed by multiple threads simultaneously, 
+and they don’t need to be marked with the lazy modifier.
+```
+
 ### Refer
 [Swift array sort string](https://sarunw.com/posts/different-ways-to-sort-array-of-strings-in-swift/)
 
