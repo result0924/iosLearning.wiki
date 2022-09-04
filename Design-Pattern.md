@@ -1,4 +1,4 @@
-### Singleton
+## Singleton
 
 ```
 The singleton pattern is a way to make sure 
@@ -11,3 +11,20 @@ for keeping track of its sole instance.
 It can further ensure that no other instance can be created by intercepting
 requests for creating new objects and provide a way to access the sole instance.
 ```
+### What's wrong with Singleton
+- Data inconsistency
+- Hidden dependencies
+- Untestable code
+- Breaks SOLID
+
+### When should we use Singleton?
+- Do need exactly one instance of that class, and creation of second instance can be dangerous
+
+### Refer
+- [Singleton - Good or Bad?
+](https://www.youtube.com/watch?v=x6gbDWFNin4&ab_channel=iCode)
+
+## Factory
+
+- [Factory Method Pattern](https://www.mastering-swift.com/post/factory-method-pattern-protocol-oriented-design-pattern?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_38)
+- [Abstract Factory Pattern](https://www.mastering-swift.com/post/abstract-factory-pattern-protocol-oriented-design-pattern?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_39)
