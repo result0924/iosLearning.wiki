@@ -28,3 +28,24 @@ requests for creating new objects and provide a way to access the sole instance.
 
 - [Factory Method Pattern](https://www.mastering-swift.com/post/factory-method-pattern-protocol-oriented-design-pattern?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_38)
 - [Abstract Factory Pattern](https://www.mastering-swift.com/post/abstract-factory-pattern-protocol-oriented-design-pattern?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_39)
+
+## SOLID
+### Single Responsibility
+- Each class should have only one responsibility
+
+### Open-Closed
+- Class should be opened for extension but closed for modification
+- Open for extension
+- Closed for modification
+
+### Liskov Substitution
+- Child class should not break the parent class type definitions
+
+### Interface Segregation
+- Implement only what you need
+
+### Dependency Inversion
+- Depend on abstractions, not on concretions
+
+### Refer
+- [SOLID Principle](https://daddycoding.com/2020/01/24/what-is-solid/)
