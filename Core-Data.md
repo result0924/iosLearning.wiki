@@ -110,3 +110,6 @@ handles the creation of the Core Data stack and offers access to the NSManagedOb
 ### Core Data Batch Insert
 - [nsbatchinsertrequest](https://swiftstudent.com/2020-03-29-nsbatchinsertrequest/)
 - [Apple example](https://developer.apple.com/documentation/coredata/loading_and_displaying_a_large_data_feed)
+
+### Background task
+- [What's the difference between performBackgroundTask and newBackgroundContext()?](https://stackoverflow.com/questions/53633366/coredata-whats-the-difference-between-performbackgroundtask-and-newbackgroundc)
