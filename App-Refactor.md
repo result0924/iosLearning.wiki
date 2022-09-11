@@ -1,0 +1,1 @@
+[Slack](https://medium.com/mobile-app-development-publication/mobile-app-refactoring-initiative-by-slack-fedc4c4a6026)
