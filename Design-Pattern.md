@@ -49,3 +49,6 @@ requests for creating new objects and provide a way to access the sole instance.
 
 ### Refer
 - [SOLID Principle](https://daddycoding.com/2020/01/24/what-is-solid/)
+
+## State Machine
+- [State Machine](https://schoolofswift.com/articles/state-machines-101)
