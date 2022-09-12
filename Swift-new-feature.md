@@ -1,0 +1,1 @@
+- [what is new in swift 5.7](https://www.hackingwithswift.com/articles/249/whats-new-in-swift-5-7?utm_source=substack&utm_medium=email)
