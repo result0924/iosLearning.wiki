@@ -1,14 +1,3 @@
-### 快速鍵
-###### 快速找到file在左側導航欄的位置
-- refer: https://stackoverflow.com/a/5801279
-```
-Right click and choose Reveal in Project Navigator or press ⇧ + ⌘ + J
-```
-###### 開比對分頁
-```
-option + k
-```
-
 ### self vs Self
 ```
 self The current value of struct  ex. 55, "hello", true
