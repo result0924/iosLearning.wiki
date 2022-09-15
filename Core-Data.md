@@ -114,3 +114,6 @@ handles the creation of the Core Data stack and offers access to the NSManagedOb
 ### Background task
 - [What's the difference between performBackgroundTask and newBackgroundContext()?](https://stackoverflow.com/questions/53633366/coredata-whats-the-difference-between-performbackgroundtask-and-newbackgroundc)
 - [Core data performance](https://www.avanderlee.com/swift/core-data-performance/)
+
+### Debug
+- [Core data debug]([Core Data Debugging in Xcode using launch arguments](https://www.avanderlee.com/debugging/core-data-debugging-xcode/))
