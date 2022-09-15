@@ -116,4 +116,4 @@ handles the creation of the Core Data stack and offers access to the NSManagedOb
 - [Core data performance](https://www.avanderlee.com/swift/core-data-performance/)
 
 ### Debug
-- [Core data debug]([Core Data Debugging in Xcode using launch arguments](https://www.avanderlee.com/debugging/core-data-debugging-xcode/))
+- [Core data debug](https://www.avanderlee.com/debugging/core-data-debugging-xcode/)
