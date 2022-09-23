@@ -105,6 +105,7 @@ handles the creation of the Core Data stack and offers access to the NSManagedOb
 - [progressive-core-data-migration](https://williamboles.com/progressive-core-data-migration/)
 - [InitializingtheCoreDataStack](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreData/InitializingtheCoreDataStack.html)
 - [objc.io: core-data-migration](https://www.objc.io/issues/4-core-data/core-data-migration/)
+- [Master in core data](https://ali-akhtar.medium.com/mastering-in-coredata-part-1-introduction-7c5d667bfabd)
 
 
 ### Core Data Batch Insert
