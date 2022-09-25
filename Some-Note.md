@@ -81,6 +81,39 @@ protocol SomeProtocol: Equatable {
 要求新增儲存屬性一樣、那些都會影響到現在已經順利執行的Code
 extension可以做的是可以在不影響現在功能的情況上、再加上更多東西
 ```
+### Opaque
+
+##### 什麼是Opaque?
+- 在 `protocol` 前面加上 `some` 、就建立了一個 `Opaque` 的類型。
+- `Opaque` 的類型一定是某「一個類型」。
+- 呼叫端拿到這個回傳值，也只知道他是某一個固定的類型。
+
+##### 為什麼需要Opaque?
+- 可以隱藏太複雜且對呼叫端沒有意義的類型
+- `Opaque` 的回傳幫助呼叫端專注在「可以做的事情」、而不是「類型」
+- 回傳的類型更換時不影響外部的code，因為無論是什麼，對外部來說都只能操作 `protocol` 定義出來的部分
+
+##### 只知道功能的類型
+- `Protocol`：在沒有 `Self` 和 `associatedtype` 定義的時候、能直接被當作類型用
+  - `Generic` ：呼叫端決定一種類型
+  - `Opaque`：定義時決定一種類型
+
+- 為什麼 `Opaque` 又被稱為反向的 `Generic`？
+  - 是對於定義和知道具體類型是什麼的位置相反。
+  - `Generic` 是設計時不知道，由呼叫端定義這個類型，所以呼叫端知道實際上是什麼類型；
+  - `Opaque` 是設計者知道明確類型，但選擇不讓外部知道。所以呼叫端沒有完整的類型資訊。
+
+- 用 `Opaque` 把類型隱藏，除了可以讓我們不用自己寫出繁瑣的類型，還有什麼用處？ 
+  - 讓呼叫端只拿到需要的資訊，專注在相關的設計。
+
+- 用 `Opaque` 隱藏和把屬性與方法設成 `private` 有什麼不同？
+  - private 是對所有外部都統一不公開，但外部還是知道是哪個類型︰
+  - opaque 可以根據情境，公開不同的資訊。 
+
+- SwiftUI 為什麼大量使用 `some View`？
+  - 省去建立 `View` 的人寫出「確切」類型的麻煩，因為這個類型對我們沒有意義，我們只想專注在我們確實的建立了「一個 View」。
+
+##### Refer: [Opaque類型判紹&使用情境](https://www.youtube.com/watch?v=21bRqauym3k&t=822s)　
 
 ### static let
 - In swift, `static let` is constant and lazy loaded.
