@@ -1,3 +1,23 @@
+### RunLoop.Main vs DispatchQueue.Main
+- [runloop-main-vs-dispatchqueue-main](https://www.avanderlee.com/combine/runloop-main-vs-dispatchqueue-main/)
+```
+run loop main 和 dispatch queue main
+在combine的scheduler上有那些異同
+相同點是都在main thread上執行
+不同的地方在於
+RunLoop.Main會在用戶交互動作完才更新
+ex. 使用者在滾動視圖、會等滾動完才更新UI
+但DispatchQueue.Main在滾動的期間就會即時更新
+```
+
+### Back-Pressure
+```
+Combine extends functional reactive programming by embedding the concept of back-pressure. 
+Back-pressure is the idea that the subscriber should control how much information it gets at once and needs to process. 
+This leads to efficient operation with the added notion that the volume of data processed through a stream is controllable as well as cancellable.
+```
+- [backpressure in combine](https://onevcat.com/2019/12/backpressure-in-combine/)
+
 ### [Subject](https://developer.apple.com/documentation/combine/subject)
 - PassthroughSubject
 ```
