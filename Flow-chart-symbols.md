@@ -3,3 +3,6 @@
 
 ### Dependency diagrams
 - [draw.io](https://draw.io)
+
+### Class diagram
+- [How to create class diagram](https://danijelavrzan.com/posts/2022/10/class-diagram/?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_44)
