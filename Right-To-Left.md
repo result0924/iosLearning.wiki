@@ -1,0 +1,2 @@
+### Refer
+- [make-your-ios-app-compatible-with-right-to-left-languages-in-swiftui-and-uikit](https://novinfard.medium.com/make-your-ios-app-compatible-with-right-to-left-languages-in-swiftui-and-uikit-bdb164892ce3)
