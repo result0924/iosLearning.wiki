@@ -3,3 +3,8 @@
 作者整理學習程式的文章
 有很多不錯的中文學習網站
 ```
+
+- [find-fully-visible-cells](https://swiftsenpai.com/development/find-fully-visible-cells/?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_45)
+```
+取得table view or collection view看的到的cell indexPath
+```
