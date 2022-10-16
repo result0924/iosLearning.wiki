@@ -1,6 +1,19 @@
+### Add `arabic` to support RTL
+![](https://i.imgur.com/m9p0vMy.png)
 ### Refer
 - 適配歷程
   - [適配歷程1](https://www.jianshu.com/p/3383ca5f6de0)
   - [適配歷程2](https://www.jianshu.com/p/4fcf4a6710a1)
+
+- [Right to left rtl localization what you need to know](https://www.oneskyapp.com/blog/right-to-left-rtl-localization-what-you-need-to-know/)
+  - 英文字不用跟著翻轉
+　　
+![](https://onesky.wpenginepowered.com/blog/wp-content/uploads/sites/4/2021/12/02-Image-3-scaled.jpg)
+
+  - 翻轉指示進行的元素（例如，A→B 應該變成 B←A）。此外，鏡像頁面選擇器、滑塊和聊天圖標。同時，媒體控件（例如播放按鈕和進度條）和圓形進度條（即順時針方向）不應鏡像。
+  - 數字`123`在 RTL 語言中仍然讀作`123`，而不是`321`。電話號碼（例如，國家代碼-地區代碼-號碼）、時間格式（例如，HH:MM）和品牌名稱也是如此。
+  - 日期：2021 年 2 月 2 日是 12 月 2 日還是 2 月 12 日？這取決於每個國家使用的標準，而不是腳本的方向。
+  - 日曆：它們應該反映在 RTL 內容中。此外，針對您的目標區域，驗證一周是從星期日還是星期一開始的。
+
 - [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/foundations/right-to-left/)
 - [make-your-ios-app-compatible-with-right-to-left-languages-in-swiftui-and-uikit](https://novinfard.medium.com/make-your-ios-app-compatible-with-right-to-left-languages-in-swiftui-and-uikit-bdb164892ce3)
