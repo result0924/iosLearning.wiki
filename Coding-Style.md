@@ -66,9 +66,80 @@ Descriptive and consistent naming makes software easier to read and understand. 
 - using `camelCase` (not `snake_case`)
 - using `UpperCamelCase` for types and protocols, `lowerCamelCase` for everything else
 - including all needed words while omitting needless words
+  <details>
+
+  **Preferred**:
+  ```
+  extension List {
+      public mutating func remove(at position: Index) -> Element
+  }
+  employees.remove(at: x)
+  ```
+
+  **Not Preferred**:
+  ```
+  employees.remove(x) // unclear: are we removing x?
+  ```
+  </details>
+
 - using names based on roles, not types
+  <details>
+
+  **Preferred**:
+  ```
+  var greeting = "Hello"
+  protocol ViewController {
+    associatedtype ContentView : View
+  }
+  class ProductionLine {
+    func restock(from supplier: WidgetFactory)
+  }
+  ```
+
+  **Not Preferred**:
+  ```
+  var string = "Hello"
+  protocol ViewController {
+    associatedtype ViewType : View
+  }
+  class ProductionLine {
+    func restock(from widgetFactory: WidgetFactory)
+  }
+  ```
+  </details>
 - sometimes compensating for weak type information
+  <details>
+
+  **Preferred**:
+  ```
+  func addObserver(_ observer: NSObject, forKeyPath path: String)
+  grid.addObserver(self, forKeyPath: graphics) // clear
+  ```
+
+  **Not Preferred**:
+  ```
+  func add(_ observer: NSObject, for keyPath: String)
+
+  grid.add(self, for: graphics) // vague
+  ```
+  </details>
 - striving for fluent usage
+  <details>
+
+  **Preferred**:
+  ```
+  x.insert(y, at: z)          “x, insert y at z”
+  x.subViews(havingColor: y)  “x's subviews having color y”
+  x.capitalizingNouns()       “x, capitalizing nouns”
+  ```
+
+  **Not Preferred**:
+  ```
+  x.insert(y, position: z)
+  x.subViews(color: y)
+  x.nounCapitalize()
+  ```
+  </details>
 - beginning factory methods with `make`
 - naming methods for their side effects
   - verb methods follow the -ed, -ing rule for the non-mutating version
