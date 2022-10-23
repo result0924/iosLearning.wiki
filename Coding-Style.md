@@ -53,9 +53,9 @@
 
 Strive to make your code compile without warnings.
 
-## Using SwiftLint
+## Using [SwiftLint](https://github.com/realm/SwiftLint)
 
-See the [SwiftLint Policy](SWIFTLINT.markdown) for more information.
+Configure SwiftLint by editing a .swiftlint.yml file from the directory you'll run SwiftLint from. 
 
 ## Naming
 
