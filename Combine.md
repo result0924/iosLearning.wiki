@@ -1,3 +1,11 @@
+### [what-is-the-observableobject-protocol-in-swifts-combine](https://medium.com/cleansoftware/what-is-the-observableobject-protocol-in-swifts-combine-b6ad3102ccd4)
+```
+Conforming to the ObservableObject protocol provides a handy way to 
+monitor when one of its @Published properties change. 
+However, we can’t know which exact property has changed. 
+It is created to help you when using SwiftUI in your projects.
+```
+
 ### RunLoop.Main vs DispatchQueue.Main
 - [runloop-main-vs-dispatchqueue-main](https://www.avanderlee.com/combine/runloop-main-vs-dispatchqueue-main/)
 ```
