@@ -1,3 +1,9 @@
+### simulator
+- [Easy simulator data access](https://paul-samuels.com/blog/2022/10/12/easy-simulator-data-access/?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_46)
+```
+可以直接在桌面讀取simulator資料的方法
+```
+
 ### self vs Self
 ```
 self The current value of struct  ex. 55, "hello", true
