@@ -5,7 +5,6 @@
 * [Correctness](#correctness)
 * [Using SwiftLint](#using-swiftlint)
 * [Naming](#naming)
-  * [Prose](#prose)
   * [Delegates](#delegates)
   * [Use Type Inferred Context](#use-type-inferred-context)
   * [Generics](#generics)
@@ -55,7 +54,7 @@ Strive to make your code compile without warnings.
 
 ## Using [SwiftLint](https://github.com/realm/SwiftLint)
 
-Configure SwiftLint by editing a .swiftlint.yml file from the directory you'll run SwiftLint from. 
+Configure SwiftLint by editing a `.swiftlint.yml` file from the directory you'll run SwiftLint from. 
 
 ## Naming
 
@@ -141,33 +140,150 @@ Descriptive and consistent naming makes software easier to read and understand. 
   ```
   </details>
 - beginning factory methods with `make`
-- naming methods for their side effects
-  - verb methods follow the -ed, -ing rule for the non-mutating version
-  - noun methods follow the formX rule for the mutating version
-  - boolean types should read like assertions
-  - protocols that describe _what something is_ should read as nouns
-  - protocols that describe _a capability_ should end in _-able_ or _-ible_
+- boolean types should read like assertions
 - using terms that don't surprise experts or confuse beginners
 - generally avoiding abbreviations
 - using precedent for names
 - preferring methods and properties to free functions
+  <details>
+
+  - When there’s no obvious self:
+  > ```
+  > min(x, y, z)
+  > ```
+  - When the function is an unconstrained generic:
+  > ```
+  > print(x)
+  > ```
+  - When function syntax is part of the established domain notation:
+  > ```
+  > sin(x)
+  > ```
+
+  </details>
 - casing acronyms and initialisms uniformly up or down
+  <details>
+
+  - [Acronyms and initialisms](https://en.wikipedia.org/wiki/Acronym) that commonly appear as all upper case in American English should be uniformly up- or down-cased according to case conventions:
+  ```
+  var utf8Bytes: [UTF8.CodeUnit]
+  var isRepresentableAsASCII = true
+  var userSMTPServer: SecureSMTPServer
+  ```
+  - Other acronyms should be treated as ordinary words:
+  ```
+  var radarDetector: RadarScanner
+  var enjoysScubaDiving = true
+  ```
+
+  </details>
 - giving the same base name to methods that share the same meaning
-- avoiding overloads on return type
+  <details>
+
+  **Preferred**:
+  - For example, the following is encouraged, since the methods do essentially the same things:
+  ```
+  extension Shape {
+    /// Returns `true` if `other` is within the area of `self`;
+    /// otherwise, `false`.
+    func contains(_ other: Point) -> Bool { ... }
+
+    /// Returns `true` if `other` is entirely within the area of `self`;
+    /// otherwise, `false`.
+    func contains(_ other: Shape) -> Bool { ... }
+
+    /// Returns `true` if `other` is within the area of `self`;
+    /// otherwise, `false`.
+    func contains(_ other: LineSegment) -> Bool { ... }
+  }
+  ```
+  - And since geometric types and collections are separate domains, this is also fine in the same program:
+  ```
+  extension Collection where Element : Equatable {
+    /// Returns `true` if `self` contains an element equal to
+    /// `sought`; otherwise, `false`.
+    func contains(_ sought: Element) -> Bool { ... }
+  }
+  ```
+
+  **Not Preferred**:
+  - However, these index methods have different semantics, and should have been named differently:
+  ```
+  extension Database {
+    /// Rebuilds the database's search index
+    func index() { ... }
+
+    /// Returns the `n`th row in the given table.
+    func index(_ n: Int, inTable: TableID) -> TableRow { ... }
+  }
+  ```
+  - Lastly, avoid “overloading on return type” because it causes ambiguities in the presence of type inference.
+  ```
+  extension Box {
+    /// Returns the `Int` stored in `self`, if any, and
+    /// `nil` otherwise.
+    func value() -> Int? { ... }
+
+    /// Returns the `String` stored in `self`, if any, and
+    /// `nil` otherwise.
+    func value() -> String? { ... }
+  }
+  ```
+  </details>
 - choosing good parameter names that serve as documentation
-- preferring to name the first parameter instead of including its name in the method name, except as mentioned under Delegates
-- labeling closure and tuple parameters
+  <details>
+
+  **Preferred**:
+  - Choose these names to make documentation easy to read. For example, these names make documentation read naturally:
+  ```
+  /// Return an `Array` containing the elements of `self`
+  /// that satisfy `predicate`.
+  func filter(_ predicate: (Element) -> Bool) -> [Generator.Element]
+
+  /// Replace the given `subRange` of elements with `newElements`.
+  mutating func replaceRange(_ subRange: Range, with newElements: [E])
+  ```
+
+  **Not Preferred**:
+  - These, however, make the documentation awkward and ungrammatical:
+  ```
+  /// Return an `Array` containing the elements of `self`
+  /// that satisfy `includedInResult`.
+  func filter(_ includedInResult: (Element) -> Bool) -> [Generator.Element]
+
+  /// Replace the range of elements indicated by `r` with
+  /// the contents of `with`.
+  mutating func replaceRange(_ r: Range, with: [E])
+  ```
+
+  </details>
 - taking advantage of default parameters
+  <details>
 
-### Prose
+  **Not Preferred**:
+  - Default arguments improve readability by hiding irrelevant information. For example:
+  ```
+  let order = lastName.compare(royalFamilyName, options: [], range: nil, locale: nil)
+  ```
 
-When referring to methods in prose, being unambiguous is critical. To refer to a method name, use the simplest form possible.
+  **Preferred**:
+  - can become the much simpler:
+  ```
+  let order = lastName.compare(royalFamilyName)
+  ```
+  - Default arguments are generally preferable to the use of method families, because they impose a lower cognitive burden on anyone trying to understand the API.
 
-1. Write the method name with no parameters.  **Example:** Next, you need to call `addTarget`.
-2. Write the method name with argument labels.  **Example:** Next, you need to call `addTarget(_:action:)`.
-3. Write the full method name with argument labels and types. **Example:** Next, you need to call `addTarget(_: Any?, action: Selector?)`.
+  ```
+  extension String {
+    /// ...description...
+    public func compare(
+       _ other: String, options: CompareOptions = [],
+       range: Range? = nil, locale: Locale? = nil
+    ) -> Ordering
+  }
+  ```
 
-For the above example using `UIGestureRecognizer`, 1 is unambiguous and preferred.
+  </details>
 
 ### Class Prefixes
 
