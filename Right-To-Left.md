@@ -1,5 +1,15 @@
 ### Add `arabic` to support RTL
 ![](https://i.imgur.com/m9p0vMy.png)
+
+### Autolayout
+```
+如果使用的是Autolayout佈局，並且Autolayout下，
+使用的是leading和trailing，
+系統會自動幫助我們調整佈局，將其適配RTL。
+但是如果使用的是left和right，系統是不會這麼做的。
+所以為了適配佈局，我們需要將所有的left/right替換成leading和trailing。
+```
+
 ### Refer
 - 適配歷程
   - [適配歷程1](https://www.jianshu.com/p/3383ca5f6de0)
