@@ -28,7 +28,26 @@ if ([UIView userInterfaceLayoutDirectionForSemanticContentAttribute:view.semanti
 .imageEdgeInsets / .titleEdgeInsets
   - 原本設左邊的padding要改為右邊的
 ```
+```
+extension UIButton {
 
+    func contentEdgeInset(_ inset: EdgeInsets) {
+        self.contentEdgeInsets = inset.value
+    }
+    
+    func setContentEdgeInsets(top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat) {
+        switch UIApplication.shared.userInterfaceLayoutDirection {
+        case .leftToRight:
+            self.contentEdgeInsets = UIEdgeInsets(top: top, left: leading, bottom: bottom, right: trailing)
+        case .rightToLeft:
+            self.contentEdgeInsets = UIEdgeInsets(top: top, left: trailing, bottom: bottom, right: leading)
+        @unknown default:
+            fatalError()
+        }
+    }
+
+}
+```
 
 ### Refer
 - 適配歷程
