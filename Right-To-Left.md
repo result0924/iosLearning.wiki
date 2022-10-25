@@ -11,7 +11,23 @@
 ```
 
 ### ScrollView
-- [UIScrollView Direction RTL for Right to Left Languages](https://stackoverflow.com/questions/9140959/uiscrollview-direction-rtl-for-right-to-left-languages)
+```
+if ([UIView userInterfaceLayoutDirectionForSemanticContentAttribute:view.semanticContentAttribute] == UIUserInterfaceLayoutDirectionRightToLeft) {
+    scrollView.transform = CGAffineTransformMakeScale(-1, 1);
+    for (UIView *subview in scrollView.subviews) {
+        subview.transform = CGAffineTransformMakeScale(-1, 1);
+    }
+}
+```
+
+### UIButton
+```
+.contentHorizontalAlignment
+  - left -> leading
+  - right -> trailing
+.imageEdgeInsets / .titleEdgeInsets
+  - 原本設左邊的padding要改為右邊的
+```
 
 
 ### Refer
