@@ -10,8 +10,13 @@
 所以為了適配佈局，我們需要將所有的left/right替換成leading和trailing。
 ```
 
+### ScrollView
+- [UIScrollView Direction RTL for Right to Left Languages](https://stackoverflow.com/questions/9140959/uiscrollview-direction-rtl-for-right-to-left-languages)
+
+
 ### Refer
 - 適配歷程
+  - [how-to-support-rtl-languages-in-ios-app](https://chiahsien.github.io/post/how-to-support-rtl-languages-in-ios-app/)
   - [適配歷程1](https://www.jianshu.com/p/3383ca5f6de0)
   - [適配歷程2](https://www.jianshu.com/p/4fcf4a6710a1)
 
