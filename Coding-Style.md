@@ -1253,3 +1253,12 @@ let message = "You cannot charge the flux " +
 * [The Swift Programming Language](https://developer.apple.com/library/prerelease/ios/documentation/swift/conceptual/swift_programming_language/index.html)
 * [Using Swift with Cocoa and Objective-C](https://developer.apple.com/library/prerelease/ios/documentation/Swift/Conceptual/BuildingCocoaApps/index.html)
 * [Swift Standard Library Reference](https://developer.apple.com/library/prerelease/ios/documentation/General/Reference/SwiftStandardLibraryReference/index.html)
+
+### unit test
+test<System Under Test>_<Condition Or State Change>_<Expected Result>()
+
+unit test naming 可以參考[這篇文章](https://www.appsdeveloperblog.com/naming-ios-unit-test-methods/)的方式喔～
+類似 testDiaryRepository_whenServerGivesDuplicatedDiaryWithSameID_returnsSameContentDiary
+
+### Decodable
+[Default Value Property Wrapped Reference](https://jierong.dev/2021/02/26/providing-default-value-for-decodable-property-by-property-wrapper.html)
