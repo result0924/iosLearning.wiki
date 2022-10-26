@@ -1262,3 +1262,5 @@ unit test naming 可以參考[這篇文章](https://www.appsdeveloperblog.com/na
 
 ### Decodable
 [Default Value Property Wrapped Reference](https://jierong.dev/2021/02/26/providing-default-value-for-decodable-property-by-property-wrapper.html)
+
+### UITableView(BaseTableViewAdapter)
