@@ -14,6 +14,7 @@
   * [Protocol Conformance](#protocol-conformance)
   * [Unused Code](#unused-code)
   * [Minimal Imports](#minimal-imports)
+* [Nesting](#nesting)
 * [Spacing](#spacing)
 * [Comments](#comments)
 * [Classes and Structures](#classes-and-structures)
@@ -61,103 +62,17 @@ Descriptive and consistent naming makes software easier to read and understand. 
 - prioritizing clarity over brevity
 - using `camelCase` (not `snake_case`)
 - using `UpperCamelCase` for types and protocols, `lowerCamelCase` for everything else
-- including all needed words while omitting needless words
   <details>
 
-  **Preferred**:
-  ```
-  extension List {
-      public mutating func remove(at position: Index) -> Element
-  }
-  employees.remove(at: x)
-  ```
-
-  **Not Preferred**:
-  ```
-  employees.remove(x) // unclear: are we removing x?
-  ```
-  </details>
-
-- using names based on roles, not types
-  <details>
-
-  **Preferred**:
-  ```
-  var greeting = "Hello"
-  protocol ViewController {
-    associatedtype ContentView : View
-  }
-  class ProductionLine {
-    func restock(from supplier: WidgetFactory)
-  }
-  ```
-
-  **Not Preferred**:
-  ```
-  var string = "Hello"
-  protocol ViewController {
-    associatedtype ViewType : View
-  }
-  class ProductionLine {
-    func restock(from widgetFactory: WidgetFactory)
+  ```swift
+  class MyClass {
+    var theFirstButton = UIButton()    
   }
   ```
   </details>
-- sometimes compensating for weak type information
-  <details>
-
-  **Preferred**:
-  ```
-  func addObserver(_ observer: NSObject, forKeyPath path: String)
-  grid.addObserver(self, forKeyPath: graphics) // clear
-  ```
-
-  **Not Preferred**:
-  ```
-  func add(_ observer: NSObject, for keyPath: String)
-
-  grid.add(self, for: graphics) // vague
-  ```
-  </details>
-- striving for fluent usage
-  <details>
-
-  **Preferred**:
-  ```
-  x.insert(y, at: z)          “x, insert y at z”
-  x.subViews(havingColor: y)  “x's subviews having color y”
-  x.capitalizingNouns()       “x, capitalizing nouns”
-  ```
-
-  **Not Preferred**:
-  ```
-  x.insert(y, position: z)
-  x.subViews(color: y)
-  x.nounCapitalize()
-  ```
-  </details>
-- beginning factory methods with `make`
 - boolean types should read like assertions
 - using terms that don't surprise experts or confuse beginners
 - generally avoiding abbreviations
-- using precedent for names
-- preferring methods and properties to free functions
-  <details>
-
-  - When there’s no obvious self:
-  > ```
-  > min(x, y, z)
-  > ```
-  - When the function is an unconstrained generic:
-  > ```
-  > print(x)
-  > ```
-  - When function syntax is part of the established domain notation:
-  > ```
-  > sin(x)
-  > ```
-
-  </details>
 - casing acronyms and initialisms uniformly up or down
   <details>
 
@@ -174,113 +89,83 @@ Descriptive and consistent naming makes software easier to read and understand. 
   ```
 
   </details>
-- giving the same base name to methods that share the same meaning
+- When a static or class property evaluates to a singleton instance of the declaring type, the names shared are commonly used.
   <details>
 
-  **Preferred**:
-  - For example, the following is encouraged, since the methods do essentially the same things:
-  ```
-  extension Shape {
-    /// Returns `true` if `other` is within the area of `self`;
-    /// otherwise, `false`.
-    func contains(_ other: Point) -> Bool { ... }
-
-    /// Returns `true` if `other` is entirely within the area of `self`;
-    /// otherwise, `false`.
-    func contains(_ other: Shape) -> Bool { ... }
-
-    /// Returns `true` if `other` is within the area of `self`;
-    /// otherwise, `false`.
-    func contains(_ other: LineSegment) -> Bool { ... }
-  }
-  ```
-  - And since geometric types and collections are separate domains, this is also fine in the same program:
-  ```
-  extension Collection where Element : Equatable {
-    /// Returns `true` if `self` contains an element equal to
-    /// `sought`; otherwise, `false`.
-    func contains(_ sought: Element) -> Bool { ... }
-  }
-  ```
-
-  **Not Preferred**:
-  - However, these index methods have different semantics, and should have been named differently:
-  ```
-  extension Database {
-    /// Rebuilds the database's search index
-    func index() { ... }
-
-    /// Returns the `n`th row in the given table.
-    func index(_ n: Int, inTable: TableID) -> TableRow { ... }
-  }
-  ```
-  - Lastly, avoid “overloading on return type” because it causes ambiguities in the presence of type inference.
-  ```
-  extension Box {
-    /// Returns the `Int` stored in `self`, if any, and
-    /// `nil` otherwise.
-    func value() -> Int? { ... }
-
-    /// Returns the `String` stored in `self`, if any, and
-    /// `nil` otherwise.
-    func value() -> String? { ... }
-  }
-  ```
-  </details>
-- choosing good parameter names that serve as documentation
-  <details>
-
-  **Preferred**:
-  - Choose these names to make documentation easy to read. For example, these names make documentation read naturally:
-  ```
-  /// Return an `Array` containing the elements of `self`
-  /// that satisfy `predicate`.
-  func filter(_ predicate: (Element) -> Bool) -> [Generator.Element]
-
-  /// Replace the given `subRange` of elements with `newElements`.
-  mutating func replaceRange(_ subRange: Range, with newElements: [E])
-  ```
-
-  **Not Preferred**:
-  - These, however, make the documentation awkward and ungrammatical:
-  ```
-  /// Return an `Array` containing the elements of `self`
-  /// that satisfy `includedInResult`.
-  func filter(_ includedInResult: (Element) -> Bool) -> [Generator.Element]
-
-  /// Replace the range of elements indicated by `r` with
-  /// the contents of `with`.
-  mutating func replaceRange(_ r: Range, with: [E])
-  ```
-
-  </details>
-- taking advantage of default parameters
-  <details>
-
-  **Not Preferred**:
-  - Default arguments improve readability by hiding irrelevant information. For example:
-  ```
-  let order = lastName.compare(royalFamilyName, options: [], range: nil, locale: nil)
-  ```
-
-  **Preferred**:
-  - can become the much simpler:
-  ```
-  let order = lastName.compare(royalFamilyName)
-  ```
-  - Default arguments are generally preferable to the use of method families, because they impose a lower cognitive burden on anyone trying to understand the API.
-
-  ```
-  extension String {
-    /// ...description...
-    public func compare(
-       _ other: String, options: CompareOptions = [],
-       range: Range? = nil, locale: Locale? = nil
-    ) -> Ordering
+  ```swift
+  class SingletonClass {       
+     static let shared = SingletonClass()
   }
   ```
 
   </details>
+- For clarity, initializer arguments that correspond directly to a stored property have the same name as the property. Explicit self. is used during assignment to disambiguate them.
+  <details>
+
+  **Preferred**:
+  ```swift
+  public struct Person {
+    public let name: String
+    public let phoneNumber: String
+
+    // GOOD.
+    public init(name: String, phoneNumber: String) {
+      self.name = name
+      self.phoneNumber = phoneNumber
+    }
+  }
+  ```
+
+  **Not Preferred**:
+  ```swift
+  public struct Person {
+    public let name: String
+    public let phoneNumber: String
+
+    // AVOID.
+    public init(name otherName: String, phoneNumber otherPhoneNumber: String) {
+      name = otherName
+      phoneNumber = otherPhoneNumber
+    }
+  }
+  ```
+
+  </details>
+- Static and class properties that return instances of the declaring type are not suffixed with the name of the type.
+  <details>
+
+  **Preferred**:
+  ```swift
+  public class UIColor {
+    public class var red: UIColor {                // GOOD.
+      // ...
+    }
+  }
+
+  public class URLSession {
+    public class var shared: URLSession {          // GOOD.
+      // ...
+    }
+  }
+  ```
+
+  **Not Preferred**:
+  ```swift
+  public class UIColor {
+    public class var redColor: UIColor {           // AVOID.
+      // ...
+    }
+  }
+
+  public class URLSession {
+    public class var sharedSession: URLSession {   // AVOID.
+      // ...
+    }
+  }
+  ```
+
+  </details>
+- fetch data from remote use `fetch`, fetch data from local use `local`
 
 ### Class Prefixes
 
@@ -456,6 +341,37 @@ var deviceModels: [String]
 ```swift
 import UIKit
 var deviceModels: [String]
+```
+
+## Nesting
+Swift allows enums, structs, and classes to be nested, so nesting is preferred (instead of naming conventions) to express scoped and hierarchical relationships among types when possible. For example, flag enums or error types that are associated with a specific type are nested in that type.
+
+**Preferred**:
+```swift
+class Parser {
+  enum Error: Swift.Error {
+    case invalidToken(String)
+    case unexpectedEOF
+  }
+
+  func parse(text: String) throws {
+    // ...
+  }
+}
+```
+
+**Not Preferred**:
+```swift
+class Parser {
+  func parse(text: String) throws {
+    // ...
+  }
+}
+
+enum ParseError: Error {
+  case invalidToken(String)
+  case unexpectedEOF
+}
 ```
 
 ## Spacing
