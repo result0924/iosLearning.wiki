@@ -1250,6 +1250,7 @@ let message = "You cannot charge the flux " +
 * [The Swift Programming Language](https://developer.apple.com/library/prerelease/ios/documentation/swift/conceptual/swift_programming_language/index.html)
 * [Using Swift with Cocoa and Objective-C](https://developer.apple.com/library/prerelease/ios/documentation/Swift/Conceptual/BuildingCocoaApps/index.html)
 * [Swift Standard Library Reference](https://developer.apple.com/library/prerelease/ios/documentation/General/Reference/SwiftStandardLibraryReference/index.html)
+* [Google Swift Coding Style](https://google.github.io/swift/)
 
 ### unit test
 test<System Under Test>_<Condition Or State Change>_<Expected Result>()
