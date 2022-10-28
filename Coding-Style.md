@@ -21,7 +21,6 @@
   * [Use of Self](#use-of-self)
   * [Protocol Conformance](#protocol-conformance)
   * [Computed Properties](#computed-properties)
-  * [Final](#final)
 * [Function Declarations](#function-declarations)
 * [Function Calls](#function-calls)
 * [Closure Expressions](#closure-expressions)
@@ -454,6 +453,35 @@ Avoid block comments inline with code, as the code should be as self-documenting
 
 Avoid the use of C-style comments (`/* ... */`). Prefer the use of double- or triple-slash.
 
+**Preferred**:
+```swift
+/// Returns the numeric value of the given digit represented as a Unicode scalar.
+///
+/// - Parameters:
+///   - digit: The Unicode scalar whose numeric value should be returned.
+///   - radix: The radix, between 2 and 36, used to compute the numeric value.
+/// - Returns: The numeric value of the scalar.
+func numericValue(of digit: UnicodeScalar, radix: Int = 10) -> Int {
+  // ...
+}
+```
+
+**Not Preferred**:
+```swift
+/**
+ * Returns the numeric value of the given digit represented as a Unicode scalar.
+ *
+ * - Parameters:
+ *   - digit: The Unicode scalar whose numeric value should be returned.
+ *   - radix: The radix, between 2 and 36, used to compute the numeric value.
+ * - Returns: The numeric value of the scalar.
+ */
+func numericValue(of digit: UnicodeScalar, radix: Int = 10) -> Int {
+  // ...
+}
+
+```
+
 ## Classes and Structures
 
 ### Which one to use?
@@ -538,20 +566,6 @@ var diameter: Double {
 var diameter: Double {
   get {
     return radius * 2
-  }
-}
-```
-
-### Final
-
-Marking classes or members as `final` in tutorials can distract from the main topic and is not required. Nevertheless, use of `final` can sometimes clarify your intent and is worth the cost. In the below example, `Box` has a particular purpose and customization in a derived class is not intended. Marking it `final` makes that clear.
-
-```swift
-// Turn any generic type into a reference type using this Box class.
-final class Box<T> {
-  let value: T
-  init(_ value: T) {
-    self.value = value
   }
 }
 ```
