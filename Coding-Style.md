@@ -63,11 +63,26 @@ Descriptive and consistent naming makes software easier to read and understand. 
 - using `UpperCamelCase` for types and protocols, `lowerCamelCase` for everything else
   <details>
 
+  **Preferred**:
   ```swift
-  class MyClass {
-    var theFirstButton = UIButton()    
+  private let maximumWidgetCount = 100
+
+  class WidgetContainer {
+    var widgetButton: UIButton
+    let widgetHeightPercentage = 0.85
   }
   ```
+
+  **Not Preferred**:
+  ```swift
+  let MAX_WIDGET_COUNT = 100
+
+  class app_widgetContainer {
+    var wBut: UIButton
+    let wHeightPct = 0.85
+  }
+  ```
+
   </details>
 - boolean types should read like assertions
 - using terms that don't surprise experts or confuse beginners
@@ -202,6 +217,7 @@ let selector = #selector(viewDidLoad)
 view.backgroundColor = .red
 let toView = context.view(forKey: .to)
 let view = UIView(frame: .zero)
+let maximumWidth: CGFloat = 106.5
 ```
 
 **Not Preferred**:
@@ -1181,6 +1197,7 @@ let message = "You cannot charge the flux " +
 * [Using Swift with Cocoa and Objective-C](https://developer.apple.com/library/prerelease/ios/documentation/Swift/Conceptual/BuildingCocoaApps/index.html)
 * [Swift Standard Library Reference](https://developer.apple.com/library/prerelease/ios/documentation/General/Reference/SwiftStandardLibraryReference/index.html)
 * [Google Swift Coding Style](https://google.github.io/swift/)
+* [jianshu's swift style guide line](https://www.jianshu.com/p/32e62ac53377)
 
 ### unit test
 test<System Under Test>_<Condition Or State Change>_<Expected Result>()
