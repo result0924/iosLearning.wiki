@@ -85,7 +85,7 @@ Descriptive and consistent naming makes software easier to read and understand. 
   ```
 
   </details>
-- boolean types should read like assertions
+- boolean types should read like assertions like `isSpaceship`, `hasSpacesuit`, etc.
 - using terms that don't surprise experts or confuse beginners
 - generally avoiding abbreviations
 - casing acronyms and initialisms uniformly up or down
