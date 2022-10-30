@@ -42,8 +42,9 @@
 * [Semicolons](#semicolons)
 * [Parentheses](#parentheses)
 * [Multi-line String Literals](#multi-line-string-literals)
+* [Unit test](#unit-test)
+* [TableViewAdapter](#BaseTableViewAdapter)
 * [References](#references)
-
 
 ## Correctness
 
@@ -1189,6 +1190,16 @@ let message = "You cannot charge the flux " +
   "have \(credits) credits available."
 ```
 
+## Unit test
+
+unit test naming 可以參考[這篇文章](https://www.appsdeveloperblog.com/naming-ios-unit-test-methods/)的方式喔～
+```
+test<System Under Test>_<Condition Or State Change>_<Expected Result>()
+ex. testDiaryRepository_whenServerGivesDuplicatedDiaryWithSameID_returnsSameContentDiary
+```
+
+## BaseTableViewAdapter
+
 ## References
 
 * [raywenderlich swift-style-guide](https://github.com/raywenderlich/swift-style-guide)
@@ -1198,14 +1209,3 @@ let message = "You cannot charge the flux " +
 * [Swift Standard Library Reference](https://developer.apple.com/library/prerelease/ios/documentation/General/Reference/SwiftStandardLibraryReference/index.html)
 * [Google Swift Coding Style](https://google.github.io/swift/)
 * [jianshu's swift style guide line](https://www.jianshu.com/p/32e62ac53377)
-
-### unit test
-test<System Under Test>_<Condition Or State Change>_<Expected Result>()
-
-unit test naming 可以參考[這篇文章](https://www.appsdeveloperblog.com/naming-ios-unit-test-methods/)的方式喔～
-類似 testDiaryRepository_whenServerGivesDuplicatedDiaryWithSameID_returnsSameContentDiary
-
-### Decodable
-[Default Value Property Wrapped Reference](https://jierong.dev/2021/02/26/providing-default-value-for-decodable-property-by-property-wrapper.html)
-
-### UITableView(BaseTableViewAdapter)
