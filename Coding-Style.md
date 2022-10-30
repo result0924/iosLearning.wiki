@@ -1199,6 +1199,7 @@ ex. testDiaryRepository_whenServerGivesDuplicatedDiaryWithSameID_returnsSameCont
 ```
 
 ## BaseTableViewAdapter
+- [Refer this PR](https://github.com/Health2Sync/H2synciOSApp/pull/3188)
 
 ## References
 
