@@ -1,2 +1,3 @@
 - [13的 SwiftUI 專欄](https://www.ethanhuang13.com/s/swiftui?utm_source=substack&utm_medium=menu)
 - [文件工具和網站](https://www.ethanhuang13.com/p/swiftui-6-doc-tools?utm_source=substack&utm_medium=email)
+- [Create engaging content for Swift Playgrounds](https://developer.apple.com/videos/play/wwdc2022/110349/)
