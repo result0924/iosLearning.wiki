@@ -122,3 +122,4 @@ TaskGroup:會等待整個task的gruop任務都完成才會往下
 - [async-await-combine-closures mix](https://quickbirdstudios.com/blog/async-await-combine-closures/)
 - [wwdc technical notes](https://curia.me/wwdc21-technical-notes/) 主要是看到health asynchronous的方法
 - [reduce async](https://arbyswift.com/adding-async-variant-of-reduce-to-swift-collections)
+- [Swift concurrency](https://swiftsenpai.com/tag/swift-concurrency/)
