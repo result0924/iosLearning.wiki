@@ -29,3 +29,8 @@ command + option + /
 ```
 command + \
 ```
+
+### 上下搬動所選的行
+```
+command + option + [ or ]
+```
