@@ -4,6 +4,7 @@
 ### [what-is-the-observableobject-protocol-in-swifts-combine](https://medium.com/cleansoftware/what-is-the-observableobject-protocol-in-swifts-combine-b6ad3102ccd4)
 
 - Conforming to the `ObservableObject` protocol provides a handy way to monitor when one of its `@Published` properties change. 
+- [StateObject vs ObservedObject](https://onevcat.com/2020/06/stateobject/)
 
 ### RunLoop.Main vs DispatchQueue.Main
 - [runloop-main-vs-dispatchqueue-main](https://www.avanderlee.com/combine/runloop-main-vs-dispatchqueue-main/)
