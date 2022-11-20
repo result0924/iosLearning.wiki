@@ -12,3 +12,6 @@ Select the file (don't open it, just select it) and hit Command+Y.  You can only
 
 ### SPM
 - [Organising package manifests](https://twitter.com/_sa_s/status/1582329921371721729)
+
+### Memory
+- [Use memory graph debugger](https://doordash.engineering/2019/05/22/ios-memory-leaks-and-retain-cycle-detection-using-xcodes-memory-graph-debugger/)
