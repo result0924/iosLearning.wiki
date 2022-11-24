@@ -15,3 +15,6 @@ Select the file (don't open it, just select it) and hit Command+Y.  You can only
 
 ### Memory
 - [Use memory graph debugger](https://doordash.engineering/2019/05/22/ios-memory-leaks-and-retain-cycle-detection-using-xcodes-memory-graph-debugger/)
+
+### Swift - ObjectiveC 混編
+－ [在AppDelegate.h放入Swift檔案](https://stackoverflow.com/questions/26911042/ho-to-get-a-reference-to-appdelegate-from-swift-in-a-mixed-application-primary)
