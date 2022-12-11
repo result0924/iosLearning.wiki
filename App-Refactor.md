@@ -1,3 +1,5 @@
 - [mobile-app-refactoring-initiative-by-slack](https://medium.com/mobile-app-development-publication/mobile-app-refactoring-initiative-by-slack-fedc4c4a6026)
 
 - [how-i-made-my-app-73-percent-ligther](https://sowenjub.me/writes/how-i-made-my-app-73-percent-ligther/?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_50)
+
+- [scaling-up-justeat-help-centre-on-ios](https://medium.com/justeattakeaway-tech/scaling-up-justeat-help-centre-on-ios-f8fc506f1204)
