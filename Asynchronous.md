@@ -116,6 +116,30 @@ TaskGroup:會等待整個task的gruop任務都完成才會往下
 - 這段程式碼是不是可以安全的暫停、然後在任何的時間點、重新回來
 - 所謂安全的意思、無論暫停了多久、重新回來的時候、這段程式碼所代表的意義都不會被影響
 
+### `group.addTask` `group.next`
+```
+let indices = Array(0...10)
+try await withThrowingTaskGroup(of: Void.self, body: { group in
+    let maxConcurrentTaskCount = 4
+    var concurrentTaskCount = 0
+    
+    for i in indices {
+        concurrentTaskCount += 1
+        
+        if concurrentTaskCount >= maxConcurrentTaskCount {
+            _ = try await group.next()
+            concurrentTaskCount -= 1
+        }
+        
+        group.addTask {
+            try await Task.sleep(for: .seconds(3))
+            print(i)
+        }
+    }
+    
+})
+```
+
 ### 參考
 - [基礎非同步語法－async、await、Task 和 MainActor - Swift 新手入門](https://www.youtube.com/watch?v=s2PiL_Vte4E&ab_channel=ChaoCode)
 - [looping with async await](https://www.biteinteractive.com/swift-5-5-asynchronous-looping-with-async-await/)
