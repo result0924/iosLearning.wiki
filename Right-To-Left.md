@@ -31,18 +31,27 @@ if ([UIView userInterfaceLayoutDirectionForSemanticContentAttribute:view.semanti
 ```
 extension UIButton {
 
-    func contentEdgeInset(_ inset: EdgeInsets) {
-        self.contentEdgeInsets = inset.value
+    /// Sets image insets with conformance to user interface direction
+    ///
+    /// - Parameters:
+    ///     - insets: Image insets
+    func setImageEdgeInsets(_ insets: UIEdgeInsets) {
+        if UIApplication.shared.userInterfaceLayoutDirection == .leftToRight {
+            imageEdgeInsets = insets
+        } else {
+            self.contentEdgeInsets = UIEdgeInsets(top: insets.top, left: insets.right, bottom: insets.bottom, right: insets.left)
+        }
     }
-    
-    func setContentEdgeInsets(top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat) {
-        switch UIApplication.shared.userInterfaceLayoutDirection {
-        case .leftToRight:
-            self.contentEdgeInsets = UIEdgeInsets(top: top, left: leading, bottom: bottom, right: trailing)
-        case .rightToLeft:
-            self.contentEdgeInsets = UIEdgeInsets(top: top, left: trailing, bottom: bottom, right: leading)
-        @unknown default:
-            fatalError()
+
+    /// Sets title insets with conformance to user interface direction
+    ///
+    /// - Parameters:
+    ///     - insets: Title insets
+    func setTitleEdgeInsets(_ insets: UIEdgeInsets) {
+        if UIApplication.shared.userInterfaceLayoutDirection == .leftToRight {
+            titleEdgeInsets = insets
+        } else {
+            titleEdgeInsets = UIEdgeInsets(top: insets.top, left: insets.right, bottom: insets.bottom, right: insets.left)
         }
     }
 
