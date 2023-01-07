@@ -12,12 +12,18 @@
 
 ### ScrollView
 ```
-if ([UIView userInterfaceLayoutDirectionForSemanticContentAttribute:view.semanticContentAttribute] == UIUserInterfaceLayoutDirectionRightToLeft) {
-    scrollView.transform = CGAffineTransformMakeScale(-1, 1);
-    for (UIView *subview in scrollView.subviews) {
-        subview.transform = CGAffineTransformMakeScale(-1, 1);
+extension UIScrollView {
+    @objc func supportRightToLeft() {
+        if UIApplication.shared.userInterfaceLayoutDirection == .leftToRight {
+            let newTransform = CGAffineTransform(scaleX: -1, y: 1)
+            transform = newTransform
+            subviews.forEach { subView in
+                subView.transform = newTransform
+            }
+        }
     }
 }
+
 ```
 
 ### UIButton
@@ -55,6 +61,19 @@ extension UIButton {
         }
     }
 
+}
+```
+
+### UITextField
+```
+extension UITextField {
+    open override func awakeFromNib() {
+        super.awakeFromNib()
+
+        if textAlignment == .natural {
+            (UIApplication.shared.userInterfaceLayoutDirection == .leftToRight) ? (textAlignment = .right) : (textAlignment = .left)
+        }
+    }
 }
 ```
 
