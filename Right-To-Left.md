@@ -77,6 +77,20 @@ extension UITextField {
 }
 ```
 
+### String
+- [unicode force LTR or RTL](https://stackoverflow.com/a/48788634)
+```
+extension String {
+    func forceUnicodeLTR() -> String {
+        return "\u{200E}\(self)\u{202c}"
+    }
+    
+    func forceUnicodeRTL() -> String {
+        return "\u{200F}\(self)\u{202c}"
+    }
+}
+```
+
 ### Refer
 - 適配歷程
   - [how-to-support-rtl-languages-in-ios-app](https://chiahsien.github.io/post/how-to-support-rtl-languages-in-ios-app/)
