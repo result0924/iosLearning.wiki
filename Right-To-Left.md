@@ -92,6 +92,8 @@ extension String {
 ```
 
 ### Refer
+- [Internationalizing the User Interface　中譯版](https://www.jianshu.com/p/89deaa97ed9a)
+- [Internationalizing the User Interface](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPInternational/InternationalizingYourUserInterface/InternationalizingYourUserInterface.html#//apple_ref/doc/uid/10000171i-CH3-SW3)
 - 適配歷程
   - [how-to-support-rtl-languages-in-ios-app](https://chiahsien.github.io/post/how-to-support-rtl-languages-in-ios-app/)
   - [適配歷程1](https://www.jianshu.com/p/3383ca5f6de0)
