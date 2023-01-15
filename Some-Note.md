@@ -1,4 +1,4 @@
-### simulator
+### Simulator
 - [Easy simulator data access](https://paul-samuels.com/blog/2022/10/12/easy-simulator-data-access/?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_46)
 ```
 可以直接在桌面讀取simulator資料的方法
@@ -9,6 +9,8 @@ How do you view GIF on Mac?
 
 Select the file (don't open it, just select it) and hit Command+Y.  You can only open one at a time.  
 ```
+
+- [啟動 Quick Note 快速打中文，複製貼到 iOS 模擬器](https://medium.com/%E5%BD%BC%E5%BE%97%E6%BD%98%E7%9A%84-swift-ios-app-%E9%96%8B%E7%99%BC%E5%95%8F%E9%A1%8C%E8%A7%A3%E7%AD%94%E9%9B%86/%E5%95%9F%E5%8B%95-quick-note-%E5%BF%AB%E9%80%9F%E6%89%93%E4%B8%AD%E6%96%87-%E8%A4%87%E8%A3%BD%E8%B2%BC%E5%88%B0-ios-%E6%A8%A1%E6%93%AC%E5%99%A8-317c945dee81)
 
 ### SPM
 - [Organising package manifests](https://twitter.com/_sa_s/status/1582329921371721729)
