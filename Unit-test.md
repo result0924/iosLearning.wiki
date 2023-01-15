@@ -25,5 +25,8 @@ class HTTPClientSpy: HTTPClient {
 4. Swap the HTTPClient shared instance with the spy subclass during tests.
 5. Remove HTTPClient private initializer since it's not a Singleton anymore.
 
+### Note
+- Spy is just an implementation of the protocol rather than a subtype of the abstract class
+
 ### Refer
 - [Hello Testing](https://ithelp.ithome.com.tw/articles/10185338)
