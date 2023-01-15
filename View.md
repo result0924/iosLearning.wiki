@@ -14,3 +14,5 @@
 ### UITabr
 - [Custom UITabBar irregular shape programmatically](https://stackoverflow.com/a/66585271)
 - [draw-a-custom-ios-tabbar-shape](https://betterprogramming.pub/draw-a-custom-ios-tabbar-shape-27d298a7f4fa)
+
+### [Prevent copy paste into other iOS apps](https://blog.eidinger.info/prevent-copy-paste-into-other-ios-apps)
