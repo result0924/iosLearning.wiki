@@ -58,8 +58,16 @@
 
     - How to find current model version
 
-    ```text
-    可以用NSManagedObjectModel的isConfiguration來比較差異
+    ```swift
+    // 可以用NSManagedObjectModel的isConfiguration來比較差異
+    /* 
+    Compares the version information in the store metadata with the entity version of a given configuration. 
+    Returns NO if there are differences between the version information.  
+    (For information on specific differences, developers should utilize the entityVersionHashesByName method, and perform a comparison.)
+    */
+    @available(iOS 3.0, *)
+    open func isConfiguration(withName configuration: String?, compatibleWithStoreMetadata metadata: [String : Any]) -> Bool
+
     ```
 
 4. Debug
@@ -70,16 +78,7 @@
     If you’re used to SQL but new to Core Data, set -com.apple.CoreData.SQLDebug to 1 to see actual SQL commands.
     ```
 
-    ```swift
-    /* 
-    Compares the version information in the store metadata with the entity version of a given configuration. 
-    Returns NO if there are differences between the version information.  
-    (For information on specific differences, developers should utilize the entityVersionHashesByName method, and perform a comparison.)
-    */
-    @available(iOS 3.0, *)
-    open func isConfiguration(withName configuration: String?, compatibleWithStoreMetadata metadata: [String : Any]) -> Bool
-
-    ```
+5. Some note
 
     ```text
     Both Lightweight and Standard migration techniques can be achieved automatically or manually. 
