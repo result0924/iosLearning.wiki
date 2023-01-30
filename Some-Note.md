@@ -18,6 +18,8 @@ Select the file (don't open it, just select it) and hit Command+Y.  You can only
 ### Memory
 - [Use memory graph debugger](https://doordash.engineering/2019/05/22/ios-memory-leaks-and-retain-cycle-detection-using-xcodes-memory-graph-debugger/)
 
+- [Easy way to detect retain cycle in view controller](https://sarunw.com/posts/easy-way-to-detect-retain-cycle-in-view-controller/)
+
 ### Swift - ObjectiveC 混編
 － [在AppDelegate.h放入Swift檔案](https://stackoverflow.com/questions/26911042/ho-to-get-a-reference-to-appdelegate-from-swift-in-a-mixed-application-primary)
 
