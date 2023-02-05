@@ -147,3 +147,4 @@ try await withThrowingTaskGroup(of: Void.self, body: { group in
 - [wwdc technical notes](https://curia.me/wwdc21-technical-notes/) 主要是看到health asynchronous的方法
 - [reduce async](https://arbyswift.com/adding-async-variant-of-reduce-to-swift-collections)
 - [Swift concurrency](https://swiftsenpai.com/tag/swift-concurrency/)
+- [How to cancel a background task in swift](https://swdevnotes.com/swift/2023/how-to-cancel-a-background-task-in-swift/?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_60)
