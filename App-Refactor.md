@@ -5,3 +5,5 @@
 - [scaling-up-justeat-help-centre-on-ios](https://medium.com/justeattakeaway-tech/scaling-up-justeat-help-centre-on-ios-f8fc506f1204)
 
 - [雲音樂 iOS 啟動性能優化「開荒篇」](https://juejin.cn/post/7145672412883845127)
+
+- [facebook iOS app architecture](https://engineering.fb.com/2023/02/06/ios/facebook-ios-app-architecture/?utm_source=substack&utm_medium=email)
