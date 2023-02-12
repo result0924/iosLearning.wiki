@@ -1,3 +1,4 @@
 - [13的 SwiftUI 專欄](https://www.ethanhuang13.com/s/swiftui?utm_source=substack&utm_medium=menu)
 - [文件工具和網站](https://www.ethanhuang13.com/p/swiftui-6-doc-tools?utm_source=substack&utm_medium=email)
 - [Create engaging content for Swift Playgrounds](https://developer.apple.com/videos/play/wwdc2022/110349/)
+- [A Beginner’s Guide to Styling Components in SwiftUI](https://holyswift.app/a-beginners-guide-to-styling-components-in-swiftui/?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_61)
