@@ -140,6 +140,122 @@ try await withThrowingTaskGroup(of: Void.self, body: { group in
 })
 ```
 
+Making a basic net work call
+```
+let (data, response) = try await URLSession.shared.data(from: someURL)
+```
+
+So we should always make sure to await on a background thread, right?
+You said the await meas that we might suspend execution.
+So aren't we blocking our thread?
+An await does not block your current thread.
+It allows suspension of the current task.
+
+swithcing threads is really expensive, 
+especially when compared to what swift concurrency does in terms of tasks
+so system currency uses task instead of threads
+so if we suspend a task we don't suspend a thread we actually free up the thread
+to allow it to handle a different tasks
+
+While we're suspended, other tasks can make progress
+mind that threads and tasks are not the same thing, 
+if you're blocking a task you're not blocking a thread
+
+At this point in a workshop, there's almost always one person
+that i see thinking really hard.
+
+So, how can we know?
+Should we use Task or Task.detached to be sure?
+
+Functions run on:
+1. Main Actor(Main thread)
+2. Global executor(Every thread except main)
+
+Opting out of main actor isolation
+```
+@MainActor
+class MyViewModel: ObservaleObject {
+    nonisolated func performSomeWOrk() async {
+        // this will not run on the main actor / thread
+    }
+}
+```
+
+Async functions will run on the global executor 
+unless the were specifically instructed to not do that
+
+SwiftUI views get an implicit main actor annotation
+when they hold an observable object
+
+So.. what can we take away form this?
+- key rule: Functions run on the global executor unless otherwise specified.
+- Mark method or enclosing object as @MainActor to enforce main actor
+- Use nonisolated to break free specific methods
+- SwiftUI views with observable objects are implicitly @MainActor
+
+So what about Tasks?
+What good are they if they don't affect where stuff runs?
+there's two kinds of tasks that we can create in sift concurrency
+```
+Creating an unstructured task
+- an unstructured task inherits a bounch of thins from its creation context where the detached task does not more on that in moment
+Task {
+    // I'm an unstructured task
+}
+
+Creating a detached task
+- the detached task does not more on that in a moment
+Task.detached {
+    // I'm a detached task
+}
+```
+
+What happens when we create a task..
+- Unstructured tasks inherit parts of their creation context
+- Unstructured tasks are not child tasks of their creation context
+- Detached task inherit noting
+- Both tasks are their own islands of concurrency
+
+So when do we use each?
+- As little as possible
+- Generally speaking we should use unstructured tasks
+- Detached should only be used as a last resort
+
+What about structured concurrency?
+It's one of the few actually recently `invented` paradigms in programming
+
+Structured concurrency relates to task and their children
+```
+// Fetching multiple things concurrently
+
+func fetchUserInformation() async throws -> Profile {
+    let user = try await userProvider.currentUser()
+
+    asyn let favorites = userInfoProvider.favorites(for: user)
+    asyn let friends = userInfoProvider.friends(for: user)
+    asyn let posts = userInfoProvider.posts(for: user)
+
+    retry try await Profile(for: user.favorites: favorites, friends: friends, posts: posts)
+}
+```
+Because this is structured concurrency, the parent task cannot complete before its children complete.
+
+Actors synchronize access to their (mutable) state
+
+Concurrent call to formatter(using:) will be serialized
+
+So an actor is like a serial queue then?
+A suspended actor is not locked, because we have a concpet call actor `re-entrancy`
+
+In summary
+- Building a mental model around what runs where isn't trivial
+- Await is not a blocking operation
+- Functions run on the global executor unless instructed otherwise
+- Create tasks only when needed
+- Strucured concurrency describes the relationship between parent and child tasks
+- Actors are not like serials queues
+
+
 ### 參考
 - [基礎非同步語法－async、await、Task 和 MainActor - Swift 新手入門](https://www.youtube.com/watch?v=s2PiL_Vte4E&ab_channel=ChaoCode)
 - [looping with async await](https://www.biteinteractive.com/swift-5-5-asynchronous-looping-with-async-await/)
@@ -148,3 +264,4 @@ try await withThrowingTaskGroup(of: Void.self, body: { group in
 - [reduce async](https://arbyswift.com/adding-async-variant-of-reduce-to-swift-collections)
 - [Swift concurrency](https://swiftsenpai.com/tag/swift-concurrency/)
 - [How to cancel a background task in swift](https://swdevnotes.com/swift/2023/how-to-cancel-a-background-task-in-swift/?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_60)
+- [Your Brain 🧠 on Swift Concurrency](https://www.youtube.com/watch?v=zgCtube1DSg&ab_channel=iOSConfSG)
