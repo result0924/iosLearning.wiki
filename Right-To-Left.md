@@ -91,6 +91,12 @@ extension String {
 }
 ```
 
+### UIImageView
+- can use `imageFlippedForRightToLeftLayoutDirection`
+```
+rightArrow.image = rightArrow.image?.imageFlippedForRightToLeftLayoutDirection()
+```
+
 ### Refer
 - [Internationalizing the User Interface 中譯版](https://developer.aliyun.com/article/663830)
 - [Internationalizing the User Interface](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPInternational/InternationalizingYourUserInterface/InternationalizingYourUserInterface.html#//apple_ref/doc/uid/10000171i-CH3-SW3)
