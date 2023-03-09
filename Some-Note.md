@@ -25,6 +25,9 @@ Select the file (don't open it, just select it) and hit Command+Y.  You can only
 ### Swift - ObjectiveC 混編
 － [在AppDelegate.h放入Swift檔案](https://stackoverflow.com/questions/26911042/ho-to-get-a-reference-to-appdelegate-from-swift-in-a-mixed-application-primary)
 
+### Delegate
+- [Delegate and Closures](https://swiftbysundell.com/articles/delegation-in-swift/?ref=ios-code-review-newsletter#when-to-delegate)
+
 ### Playground 應用
 - [肘子 Xcode Playground](https://www.fatbobman.com/posts/xcodePlayground1/)
 
