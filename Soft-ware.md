@@ -10,3 +10,6 @@ Github 有一個開源項目 diffusionbee，把整個配置流程封裝到了一
 - Refer: [iOS 摸魚日報](https://zhangferry.com/2023/02/10/iOSWeeklyLearning_83/)
 
 ### [PopClip x ChatGPT：你的文法修正神器！](https://hiraku.dev/2023/03/7425/?utm_source=substack&utm_medium=email)
+
+
+### [我用的 macOS 軟體 - 2021 版](https://hiraku.dev/2021/07/6502/)
