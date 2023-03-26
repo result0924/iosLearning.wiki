@@ -13,3 +13,8 @@ Github 有一個開源項目 diffusionbee，把整個配置流程封裝到了一
 
 
 ### [我用的 macOS 軟體 - 2021 版](https://hiraku.dev/2021/07/6502/)
+
+### Google extension
+- google translate
+- ad block
+- Language Reactor
