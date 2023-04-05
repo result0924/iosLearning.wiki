@@ -8,6 +8,9 @@ ChatGPT 在這方面真的可以省下不少時間，這篇文章說明了叫 Ch
 ```
 - refer from [波報-33](https://pofat.substack.com/p/33?utm_source=post-email-title&publication_id=898445&post_id=102539249&isFreemail=true&utm_medium=email)
 
+
+### [PopClip x ChatGPT：你的文法修正神器！](https://hiraku.dev/2023/03/7425/?utm_source=substack&utm_medium=email)
+
 ### [Create Amazing Images Using AI](https://github.com/divamgupta/diffusionbee-stable-diffusion-ui)
 ```
 Stable Diffusion 是一個開源的人工智能模型，它可以根據文字描述生成一張圖像。
