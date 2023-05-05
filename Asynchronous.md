@@ -140,6 +140,20 @@ try await withThrowingTaskGroup(of: Void.self, body: { group in
 })
 ```
 
+```
+Task.yield()是一個 async 函式，它告訴編譯器現在可以讓別的任務佔用 CPU 資源。
+這樣做是為了避免當前操作長時間佔用 CPU，導致其他任務無法執行或者系統變得非常緩慢。
+
+總體來說，使用 await Task.yield() 可以幫助我們更好地管理非同步操作，避免長時間佔用 CPU 資源，提高應用程序的效率和性能。
+
+func veryLongLoop() async {
+  for item in veryLongList {
+    // process the item
+    await Task.yield()
+  }
+}
+```
+
 Making a basic net work call
 ```
 let (data, response) = try await URLSession.shared.data(from: someURL)
