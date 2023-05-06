@@ -116,6 +116,15 @@ TaskGroup:會等待整個task的gruop任務都完成才會往下
 - 這段程式碼是不是可以安全的暫停、然後在任何的時間點、重新回來
 - 所謂安全的意思、無論暫停了多久、重新回來的時候、這段程式碼所代表的意義都不會被影響
 
+### thread explosion
+- GCD 會發生但 Swift Concurrency的機制可以避免.
+
+摘錄自
+Practical Swift Concurrency
+Donny Wals
+https://itunes.apple.com/WebObjects/MZStore.woa/wa/viewBook?id=0
+此內容可能受到著作權的保護。
+
 ### `group.addTask` `group.next`
 ```
 let indices = Array(0...10)
