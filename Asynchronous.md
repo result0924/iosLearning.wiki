@@ -163,6 +163,29 @@ func veryLongLoop() async {
 }
 ```
 
+- Combine + asynchronous的範例、利用floatMap和Future特性
+```
+$searchText
+  .debounce(for: 0.5, scheduler: DispatchQueue.main)
+  .flatMap { query in
+    return Future { [weak self] promise in
+      guard let self = self else {
+        promise(.success([]))
+        return
+      }
+      
+      Task {
+        do {
+          let results = try await self.search(for: query)
+          promise(.success(results))
+        } catch {
+          // instead of failing, complete with empty result
+          promise(.success([]))
+        }
+      }
+    }
+```
+
 ### 參考
 - [基礎非同步語法－async、await、Task 和 MainActor - Swift 新手入門](https://www.youtube.com/watch?v=s2PiL_Vte4E&ab_channel=ChaoCode)
 - [looping with async await](https://www.biteinteractive.com/swift-5-5-asynchronous-looping-with-async-await/)
