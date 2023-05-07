@@ -196,6 +196,18 @@ class Networking {
         // we really shouldn't ever get here...
         return ""
     }
+
+    or 
+
+    func fetchHomepage() async throws -> [String] {
+        let asyncSequence = fetchHomepage().values
+        var values = [String]()
+        
+        for try await value in asyncSequence {
+            values.append(value)
+        }
+        return values
+    }
 }
 ```
 
