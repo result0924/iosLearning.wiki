@@ -119,12 +119,6 @@ TaskGroup:會等待整個task的gruop任務都完成才會往下
 ### thread explosion
 - GCD 會發生但 Swift Concurrency的機制可以避免.
 
-摘錄自
-Practical Swift Concurrency
-Donny Wals
-https://itunes.apple.com/WebObjects/MZStore.woa/wa/viewBook?id=0
-此內容可能受到著作權的保護。
-
 ### `group.addTask` `group.next`
 ```
 let indices = Array(0...10)
