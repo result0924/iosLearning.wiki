@@ -160,24 +160,24 @@ func veryLongLoop() async {
 - Combine + asynchronous的範例、利用floatMap和Future特性
 ```
 $searchText
-  .debounce(for: 0.5, scheduler: DispatchQueue.main)
-  .flatMap { query in
-    return Future { [weak self] promise in
-      guard let self = self else {
-        promise(.success([]))
-        return
-      }
-      
-      Task {
-        do {
-          let results = try await self.search(for: query)
-          promise(.success(results))
-        } catch {
-          // instead of failing, complete with empty result
-          promise(.success([]))
+    .debounce(for: 0.5, scheduler: DispatchQueue.main)
+    .flatMap { query in
+        return Future { [weak self] promise in
+            guard let self = self else {
+                promise(.success([]))
+                return
+            }
+            
+            Task {
+                do {
+                    let results = try await self.search(for: query)
+                    promise(.success(results))
+                } catch {
+                    // instead of failing, complete with empty result
+                    promise(.success([]))
+                }
+            }
         }
-      }
-    }
 ```
 
 ### 參考
