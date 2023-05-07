@@ -159,6 +159,7 @@ func veryLongLoop() async {
 
 - Combine + asynchronous的範例、利用floatMap和Future特性
 ```
+example1: 
 $searchText
     .debounce(for: 0.5, scheduler: DispatchQueue.main)
     .flatMap { query in
@@ -178,6 +179,24 @@ $searchText
                 }
             }
         }
+
+example2:
+class Networking {
+    func fetchHomepage() -> AnyPublisher<String, Error> {
+
+    }
+    
+    func fetchHomepage() async throws -> String {
+        let asyncSequence = fetchHomepage().values
+        
+        for try await value in asyncSequence {
+            return value
+        }
+        
+        // we really shouldn't ever get here...
+        return ""
+    }
+}
 ```
 
 ### 參考
