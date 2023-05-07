@@ -15,3 +15,5 @@ kata的形式往往是一個有待解決的簡單程式設計問題、做kata的
 ```
 
 ### [Push notification](https://www.swiftlyrush.com/push-notifications-in-ios/?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_55)
+
+### [Swift best practices](https://juejin.cn/post/7219908995338731575)
