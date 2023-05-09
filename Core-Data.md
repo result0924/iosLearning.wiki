@@ -148,3 +148,4 @@ handles the creation of the Core Data stack and offers access to the NSManagedOb
 - brew install coreutils
 ```
 - [how-to-encrypt-decrypt-my-coredatasqlite-can-i-use-sqlcipher-for-it](https://stackoverflow.com/a/37511774)
+- [how-to-encrypt-using-encryptedcoredata-with-swift](https://stackoverflow.com/a/48102183)
