@@ -143,4 +143,8 @@ handles the creation of the Core Data stack and offers access to the NSManagedOb
 - [encrypted-core-data](https://github.com/project-imas/encrypted-core-data)
 - [securing-your-app-with-encrypted-core-data](https://www.pgs-soft.com/blog/securing-your-app-with-encrypted-core-data/)
 - [mac m1 安裝 SQLCipher 遇到問題](https://github.com/sqlcipher/sqlcipher/issues/390)
+```
+找了很多總方法最後靠
+- brew install coreutils
+```
 - [how-to-encrypt-decrypt-my-coredatasqlite-can-i-use-sqlcipher-for-it](https://stackoverflow.com/a/37511774)
