@@ -141,3 +141,4 @@ handles the creation of the Core Data stack and offers access to the NSManagedOb
 ### encrypt core data
 - [Migration Old unencrypted Core database to Encrypted Core Data base(using SQLCipher)](https://discuss.zetetic.net/t/migration-old-unencrypted-core-database-to-encrypted-core-data-base-using-sqlcipher/4560)
 - [encrypted-core-data](https://github.com/project-imas/encrypted-core-data)
+- [securing-your-app-with-encrypted-core-data](https://www.pgs-soft.com/blog/securing-your-app-with-encrypted-core-data/)
