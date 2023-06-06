@@ -2,6 +2,7 @@
 - google translate
 - Ad block
 - Language Reactor
+- [immersive-translate](https://github.com/immersive-translate/immersive-translate)
 
 ### apple store
 - cleaner for Xcode
