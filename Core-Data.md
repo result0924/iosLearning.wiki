@@ -149,3 +149,6 @@ handles the creation of the Core Data stack and offers access to the NSManagedOb
 ```
 - [how-to-encrypt-decrypt-my-coredatasqlite-can-i-use-sqlcipher-for-it](https://stackoverflow.com/a/37511774)
 - [how-to-encrypt-using-encryptedcoredata-with-swift](https://stackoverflow.com/a/48102183)
+
+### 手動建立NSManageObject Subclass error
+[core-data-codegen](https://leekahseng.medium.com/core-data-codegen-explained-462c30341041)
