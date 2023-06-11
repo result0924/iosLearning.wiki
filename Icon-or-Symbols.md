@@ -8,6 +8,7 @@
 ```
 Xcode 14 can finally automatically generate all of the app icon sizes for you from a single 1024x1024 image.
 ```
+- [日本插圖](https://loosedrawing.com/)
 
 ### Symbols
 - [Apple SF Symbols](https://developer.apple.com/sf-symbols/)
