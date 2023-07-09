@@ -1,3 +1,7 @@
+### Some note
+- The NSPersistentContainer class is the starting point for any modern Core Data stack.
+
+
 ### Core data migration
 
 1. 判斷要不要migration
