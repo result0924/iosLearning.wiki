@@ -32,8 +32,10 @@ Select the file (don't open it, just select it) and hit Command+Y.  You can only
 - [肘子 Xcode Playground](https://www.fatbobman.com/posts/xcodePlayground1/)
 
 ### Swift Reflection
--[Using Swift Reflection](https://useyourloaf.com/blog/using-swift-reflection/)
+- [Using Swift Reflection](https://useyourloaf.com/blog/using-swift-reflection/)
 ```
 用來檢查屬性是否有效
 ```
+
+### [iOS 防dump可行性調研報告](https://juejin.cn/post/7251501966592917563)
 
