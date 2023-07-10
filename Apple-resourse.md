@@ -2,3 +2,5 @@
 ```
 View all public frameworks provided by Apple and check their platform availability. 
 ```
+
+- [Let old Xcode support latest simulator](https://github.com/filsv/iOSDeviceSupport)
