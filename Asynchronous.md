@@ -85,6 +85,7 @@ TaskGroup:會等待整個task的gruop任務都完成才會往下
 ### Continuations
 ```
 讓不支援async/await的舊library or third party去支援async/await
+convert non-asynchronous code in to asynchronous code
 ```
 - [The difference between checked and unsafe continuations in Swift](https://www.donnywals.com/the-difference-between-checked-and-unsafe-continuation-in-swift/)
 - [How to use Continuations in Swif](https://youtu.be/Tw_WLMIfEPQ)
