@@ -1,5 +1,13 @@
 ### Some note
 - The NSPersistentContainer class is the starting point for any modern Core Data stack.
+- Why in a persistent container the main queue is called viewContext.
+```
+It's the context that you'll use in your views.
+```
+- Core Data is not an SQLite wrapper, nor a database in itself.
+```
+Core Data is a framework that manages an object graph
+```
 
 
 ### Core data migration
