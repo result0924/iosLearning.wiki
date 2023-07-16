@@ -402,3 +402,4 @@ to avoid any errors from being thrown out of your Task Group closure.
 - [Swift concurrency](https://swiftsenpai.com/tag/swift-concurrency/)
 - [How to cancel a background task in swift](https://swdevnotes.com/swift/2023/how-to-cancel-a-background-task-in-swift/?utm_campaign=SwiftlyRush%2BMonthly&utm_medium=web&utm_source=SwiftlyRush_Monthly_60)
 - [Your Brain 🧠 on Swift Concurrency](https://www.youtube.com/watch?v=zgCtube1DSg&ab_channel=iOSConfSG)
+- [Learn Swift Concurrency list](https://www.youtube.com/watch?v=p6q1RmYUsNU&list=PLwvDm4Vfkdphr2Dl4sY4rS9PLzPdyi8PM&ab_channel=SwiftfulThinking)
