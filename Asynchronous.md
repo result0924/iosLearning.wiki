@@ -391,6 +391,7 @@ Swift Concurrency 有二個工具去幫忙處理子任務流程
 you can obtain all results from child tasks in a group using nextResult 
 to avoid any errors from being thrown out of your Task Group closure.
 ```
+### [What’s the Diff: Programs, Processes, and Threads](https://www.backblaze.com/blog/whats-the-diff-programs-processes-and-threads/)
 
 ### 參考
 
