@@ -8,3 +8,5 @@ View all public frameworks provided by Apple and check their platform availabili
 - [Look up Apple API errors quickly!](https://www.osstatus.com/)
 
 - [The Missing String Catalogs FAQ for Localization in Xcode 15](https://www.fline.dev/the-missing-string-catalogs-faq-for-xcode-15/)
+
+- [切換不同國家的apple store](https://as.dogged.cn)
