@@ -5,8 +5,30 @@
 It's the context that you'll use in your views.
 ```
 - Core Data is not an SQLite wrapper, nor a database in itself.
+
 ```
 Core Data is a framework that manages an object graph
+```
+
+- [NSPredicate Document](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html)
+```
+CONTAINS[cd]: 匹配包含指定字符串的結果，不區分大小寫和重音符號。
+
+ENDSWITH[cd]: 匹配以指定字符串結尾的結果，不區分大小寫和重音符號。
+
+LIKE[cd]: 用於模式匹配，支持使用通配符（*表示零個或多個字符，?表示一個字符）。
+
+IN: 用於匹配給定集合中的值。
+
+ANY: 用於在關係中查找滿足條件的任意元素，比如查找數組中包含特定值的元素。
+
+ALL: 用於在關係中查找所有元素是否都滿足條件。
+
+NOT: 用於取反操作，否定一個條件。
+
+BETWEEN: 用於指定一個範圍，判斷一個值是否在該範圍內。
+
+MATCHES: 用於正則表達式匹配。
 ```
 
 
