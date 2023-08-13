@@ -10,6 +10,20 @@ It's the context that you'll use in your views.
 Core Data is a framework that manages an object graph
 ```
 
+```
+For example, when you’re rendering a list of movies and 
+you want to show the directors’ names alongside each movie. 
+If directors are stored as a Director entity, 
+and Movie has a directors property that establishes a to-many relationship with Director, 
+it makes sense to configure your fetch request to always preload the directors relationship as a performance enhancement. 
+
+You can do this using a fetch request’s relationshipKeyPathsForPrefetching property. 
+This property takes an array of keypaths that represent relationships on the object that you created a fetch request for.
+
+For example, to prefetch the directors relationship you could use the following code:
+myFetchRequest.relationshipKeyPathsForPrefetching = ["directors"]
+```
+
 - [NSPredicate Document](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html)
 ```
 CONTAINS[cd]: 匹配包含指定字符串的結果，不區分大小寫和重音符號。
