@@ -8,6 +8,7 @@
 - Closure Capture list 是什麼？
 - 如何避免 Retain Cycle？
 - @escaping 的用途和使用情境？
+- @autoclosure 的用途和使用情境？
 - weak & unowned 的差別？
 
 ## Race Condition
