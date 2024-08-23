@@ -4,7 +4,7 @@
 - 如何處理多隻 API？  
 - API 沒有 dependency / 有 dependency 的情況下該如何處理？
 
-## Closure Capture list / Retain Cycle / @escaping 說明
+## Closure Capture list / Retain Cycle / @escaping @autoclosure 說明
 - Closure Capture list 是什麼？
 - 如何避免 Retain Cycle？
 - @escaping 的用途和使用情境？
