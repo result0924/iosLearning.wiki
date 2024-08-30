@@ -1,22 +1,369 @@
 # 技術問題
 
 ## 多隻 API 的情境
-- 如何處理多隻 API？  
+### **問題：在 iOS 如何處理多支 API 的情境？**
 
-```
-要使用 Combine 來處理三個 API 並行請求，並且在所有請求完成後執行某些操作，你可以使用 Combine 中的 zip 或 combineLatest 操作符來整合這些 API 的結果。
-如果你希望只在所有 API 都返回成功結果後才處理數據，zip 是最適合的。
-如果你希望處理任何 API 返回的最新結果，可以使用 combineLatest，這樣只要有任意一個 API 返回結果就會觸發閉包。
-```
+<details>
+  <summary>點擊查看答案</summary>
 
-- API 沒有 dependency / 有 dependency 的情況下該如何處理？
+  在 iOS 開發中，處理多個 API 的情境可以使用不同的方法，包括 GCD、Combine 和 async/await。這裡提供三種常用的實現方式：
 
-```
-如果三個 API 請求需要依序執行並等待前一個請求完成後再進行下一個請求，你可以使用 Combine 的 flatMap 運算子將它們串連起來。這樣可以確保每個 API 的請求按照順序執行，並且在前一個請求完成後才會執行下一個請求。
-flatMap 操作符：flatMap 用於在目前請求完成後，執行並傳回下一個請求的結果。它會將前一個請求的結果傳遞給下一個請求。
-依序執行：每個 flatMap 中的程式碼區塊都會在前一個請求成功傳回結果後執行，確保了 API 請求的順序性。
-sink 訂閱者：最終的 sink 會在所有請求完成後接收最後一個 API 的結果，並且可以在此進行後續處理。
-```
+  ### 1. **使用 GCD（Grand Central Dispatch）**
+  
+  **步驟：**
+  
+  1. **創建 `DispatchGroup`：**
+      - 使用 `DispatchGroup` 來追踪多個異步任務，確保所有 API 都完成後再處理結果。
+  
+  2. **執行 API 請求：**
+      - 對於每個 API 請求，使用 `dispatchGroup.enter()` 來標記進入群組，然後在請求完成時使用 `dispatchGroup.leave()` 標記離開群組。
+  
+  3. **處理結果：**
+      - 使用 `dispatchGroup.notify(queue:)` 方法，在所有請求完成後執行結果處理的代碼。
+  
+  **代碼範例：**
+  
+  ```swift
+  import Foundation
+  
+  // 1. 創建 DispatchGroup
+  let dispatchGroup = DispatchGroup()
+  
+  // 2. 執行 API 請求
+  dispatchGroup.enter()
+  performAPICall1 { result1 in
+      // 處理 API 1 的結果
+      print("API 1 完成")
+      dispatchGroup.leave()
+  }
+  
+  dispatchGroup.enter()
+  performAPICall2 { result2 in
+      // 處理 API 2 的結果
+      print("API 2 完成")
+      dispatchGroup.leave()
+  }
+  
+  dispatchGroup.enter()
+  performAPICall3 { result3 in
+      // 處理 API 3 的結果
+      print("API 3 完成")
+      dispatchGroup.leave()
+  }
+  
+  // 3. 在所有 API 完成後處理結果
+  dispatchGroup.notify(queue: .main) {
+      print("所有 API 請求已完成")
+      // 處理合併後的結果或更新 UI
+  }
+  
+  // 模擬的 API 請求方法
+  func performAPICall1(completion: @escaping (String) -> Void) {
+      DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
+          completion("Result from API 1")
+      }
+  }
+  
+  func performAPICall2(completion: @escaping (String) -> Void) {
+      DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
+          completion("Result from API 2")
+      }
+  }
+  
+  func performAPICall3(completion: @escaping (String) -> Void) {
+      DispatchQueue.global().asyncAfter(deadline: .now() + 1.5) {
+          completion("Result from API 3")
+      }
+  }
+  ```
+  
+  ### 2. **使用 Combine**
+  
+  **步驟：**
+  
+  1. **創建 Publishers：**
+      - 每個 API 請求可以封裝成一個 Publisher。
+  
+  2. **使用 `combineLatest` 或 `zip`：**
+      - 如果 API 的結果之間有依賴性，可以使用 `zip` 或 `combineLatest` 操作符來等待所有請求完成後再處理。
+  
+  3. **訂閱結果：**
+      - 使用 `sink` 來訂閱合併後的結果並處理。
+  
+  **代碼範例：**
+  
+  ```swift
+  import Combine
+  import Foundation
+  
+  var cancellables = Set<AnyCancellable>()
+  
+  let publisher1 = performAPICall1().eraseToAnyPublisher()
+  let publisher2 = performAPICall2().eraseToAnyPublisher()
+  let publisher3 = performAPICall3().eraseToAnyPublisher()
+  
+  Publishers.Zip3(publisher1, publisher2, publisher3)
+      .sink(receiveCompletion: { completion in
+          switch completion {
+          case .finished:
+              print("所有 API 請求已完成")
+          case .failure(let error):
+              print("發生錯誤：\(error)")
+          }
+      }, receiveValue: { result1, result2, result3 in
+          // 處理合併後的結果
+          print("API 1: \(result1), API 2: \(result2), API 3: \(result3)")
+      })
+      .store(in: &cancellables)
+  
+  // 模擬的 API 請求方法
+  func performAPICall1() -> Future<String, Error> {
+      return Future { promise in
+          DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
+              promise(.success("Result from API 1"))
+          }
+      }
+  }
+  
+  func performAPICall2() -> Future<String, Error> {
+      return Future { promise in
+          DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
+              promise(.success("Result from API 2"))
+          }
+      }
+  }
+  
+  func performAPICall3() -> Future<String, Error> {
+      return Future { promise in
+          DispatchQueue.global().asyncAfter(deadline: .now() + 1.5) {
+              promise(.success("Result from API 3"))
+          }
+      }
+  }
+  ```
+  
+  ### 3. **使用 async/await**
+  
+  **步驟：**
+  
+  1. **將 API 請求封裝為 async 函數：**
+      - 利用 Swift 5.5 引入的 async/await 特性，可以將 API 請求封裝為 async 函數。
+  
+  2. **使用 `async let` 並行執行：**
+      - 使用 `async let` 關鍵字來並行執行多個 API 請求。
+  
+  3. **等待所有結果：**
+      - 使用 `await` 關鍵字等待所有請求完成後再處理結果。
+  
+  **代碼範例：**
+  
+  ```swift
+  import Foundation
+  
+  func fetchAllData() async {
+      async let result1 = performAPICall1()
+      async let result2 = performAPICall2()
+      async let result3 = performAPICall3()
+  
+      do {
+          let (response1, response2, response3) = try await (result1, result2, result3)
+          print("API 1: \(response1), API 2: \(response2), API 3: \(response3)")
+      } catch {
+          print("發生錯誤：\(error)")
+      }
+  }
+  
+  // 模擬的 API 請求方法
+  func performAPICall1() async throws -> String {
+      try await Task.sleep(nanoseconds: 1 * 1_000_000_000)
+      return "Result from API 1"
+  }
+  
+  func performAPICall2() async throws -> String {
+      try await Task.sleep(nanoseconds: 2 * 1_000_000_000)
+      return "Result from API 2"
+  }
+  
+  func performAPICall3() async throws -> String {
+      try await Task.sleep(nanoseconds: 1.5 * 1_000_000_000)
+      return "Result from API 3"
+  }
+  ```
+  
+  ### **結論：**
+  
+  - **GCD**：適合處理傳統的異步操作，對於需要手動控制任務流程的場景非常有效。
+  - **Combine**：適合用於響應式編程，特別是在需要處理多個 Publisher 的場景下，可以更方便地組合和處理異步結果。
+  - **async/await**：Swift 最新的並行處理特性，提供了更直觀和簡潔的語法來處理異步操作，適合現代 iOS 開發。
+
+</details>
+
+### **問題：在 iOS 中，如何處理需要互相等待的多支 API？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+  當多個 API 需要依賴彼此的結果時，可以採用以下三種方法來處理：
+
+  ### 1. **使用 GCD（Grand Central Dispatch）**
+
+  **步驟：**
+
+  1. **順序執行 API 請求：**
+     - 使用異步的方式執行第一個 API 請求，在其完成的回調中執行下一個 API。
+
+  2. **處理每個 API 的結果：**
+     - 每個 API 完成後，將結果傳遞給下一個 API，直到所有請求完成。
+
+  **代碼範例：**
+
+  ```swift
+  import Foundation
+
+  performAPICall1 { result1 in
+      // 使用 result1 作為下一個 API 的輸入
+      performAPICall2(input: result1) { result2 in
+          // 使用 result2 作為下一個 API 的輸入
+          performAPICall3(input: result2) { result3 in
+              // 所有 API 請求完成，處理結果
+              print("API 1: \(result1), API 2: \(result2), API 3: \(result3)")
+          }
+      }
+  }
+
+  // 模擬的 API 請求方法
+  func performAPICall1(completion: @escaping (String) -> Void) {
+      DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
+          completion("Result from API 1")
+      }
+  }
+
+  func performAPICall2(input: String, completion: @escaping (String) -> Void) {
+      DispatchQueue.global().asyncAfter(deadline: .now() + 1.5) {
+          completion("Processed \(input) and Result from API 2")
+      }
+  }
+
+  func performAPICall3(input: String, completion: @escaping (String) -> Void) {
+      DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
+          completion("Processed \(input) and Result from API 3")
+      }
+  }
+  ```
+
+  ### 2. **使用 Combine**
+
+  **步驟：**
+
+  1. **順序執行 Publishers：**
+     - 使用 `flatMap` 來處理一個 API 的結果，並將其傳遞給下一個 API。
+
+  2. **訂閱最終結果：**
+     - 使用 `sink` 來處理最終 API 的結果。
+
+  **代碼範例：**
+
+  ```swift
+  import Combine
+  import Foundation
+
+  var cancellables = Set<AnyCancellable>()
+
+  performAPICall1()
+      .flatMap { result1 in
+          performAPICall2(input: result1)
+      }
+      .flatMap { result2 in
+          performAPICall3(input: result2)
+      }
+      .sink(receiveCompletion: { completion in
+          switch completion {
+          case .finished:
+              print("所有 API 請求已完成")
+          case .failure(let error):
+              print("發生錯誤：\(error)")
+          }
+      }, receiveValue: { result3 in
+          print("最終結果: \(result3)")
+      })
+      .store(in: &cancellables)
+
+  // 模擬的 API 請求方法
+  func performAPICall1() -> Future<String, Error> {
+      return Future { promise in
+          DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
+              promise(.success("Result from API 1"))
+          }
+      }
+  }
+
+  func performAPICall2(input: String) -> Future<String, Error> {
+      return Future { promise in
+          DispatchQueue.global().asyncAfter(deadline: .now() + 1.5) {
+              promise(.success("Processed \(input) and Result from API 2"))
+          }
+      }
+  }
+
+  func performAPICall3(input: String) -> Future<String, Error> {
+      return Future { promise in
+          DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
+              promise(.success("Processed \(input) and Result from API 3"))
+          }
+      }
+  }
+  ```
+
+  ### 3. **使用 async/await**
+
+  **步驟：**
+
+  1. **順序執行 async 函數：**
+     - 使用 `await` 來順序執行每個 API 請求，並將前一個結果傳遞給下一個。
+
+  2. **等待結果：**
+     - 使用 `try await` 處理每個 API 的返回值，直到所有請求完成。
+
+  **代碼範例：**
+
+  ```swift
+  import Foundation
+
+  func fetchAllData() async {
+      do {
+          let result1 = try await performAPICall1()
+          let result2 = try await performAPICall2(input: result1)
+          let result3 = try await performAPICall3(input: result2)
+          print("API 1: \(result1), API 2: \(result2), API 3: \(result3)")
+      } catch {
+          print("發生錯誤：\(error)")
+      }
+  }
+
+  // 模擬的 API 請求方法
+  func performAPICall1() async throws -> String {
+      try await Task.sleep(nanoseconds: 1 * 1_000_000_000)
+      return "Result from API 1"
+  }
+
+  func performAPICall2(input: String) async throws -> String {
+      try await Task.sleep(nanoseconds: 1.5 * 1_000_000_000)
+      return "Processed \(input) and Result from API 2"
+  }
+
+  func performAPICall3(input: String) async throws -> String {
+      try await Task.sleep(nanoseconds: 2 * 1_000_000_000)
+      return "Processed \(input) and Result from API 3"
+  }
+  ```
+
+  ### **結論：**
+
+  - **GCD**：適合傳統的異步操作，適合需要明確控制任務順序的場景。
+  - **Combine**：使用響應式編程來順序處理 API 請求，適合需要依賴鏈式操作的情境。
+  - **async/await**：現代的並行處理方法，提供直觀的語法來處理順序 API 調用，特別適合複雜的依賴關係。
+
+</details>
 
 ## Closure Capture list / Retain Cycle / @escaping @autoclosure 說明
 - Closure Capture list 是什麼？
