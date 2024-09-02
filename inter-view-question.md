@@ -366,27 +366,679 @@
 </details>
 
 ## Closure Capture list / Retain Cycle / @escaping @autoclosure 說明
-- Closure Capture list 是什麼？
-- 如何避免 Retain Cycle？
-- @escaping 的用途和使用情境？
-```
-在 Swift 中，閉包（Closure）是一種自包含的程式碼區塊，可以在程式碼中傳遞和使用。當我們在函數或方法中使用閉包時，有時需要指定閉包的生命週期，即閉包是否會在函數返回後繼續執行。這就牽涉到 @escaping 關鍵字的使用。
+### **問題：Closure Capture list 是什麼？**
 
-@escaping 的概念
-@escaping 是用來標記一個閉包可以逃逸出其定義的作用域。通常情況下，閉包會作為參數傳遞給函數時，如果這個閉包在函數傳回後才會執行，那麼這個閉包就是「逃逸」的，必須使用 @escaping 標記。
+<details>
+  <summary>點擊查看答案</summary>
 
-逃逸閉包的使用場景
-- 非同步操作： 當閉包作為參數傳遞給一個非同步操作時，閉包不會立即執行，而是等待某個事件（例如網路請求完成）發生後再執行。由於非同步操作可能在函數返回後才完成，因此此時閉包是逃逸的。
-- 持久化閉包： 如果閉包被儲存在函數外部的某個屬性中，並在函數傳回後使用，這個閉包也是逃逸的。例如，閉包被賦值給一個類別的屬性，然後稍後再呼叫
+#### **1. Closure Capture List 的定義**
+
+在 Swift 中，閉包（Closure）是一種自包含的功能塊，可以捕捉並存儲其周圍範圍內的變量和常量。這個過程稱為“捕捉”（capture）。當閉包在捕捉的過程中會導致循環引用時，我們可以使用“Capture List”來打破這種循環。
+
+Capture List 是在閉包表達式的開頭使用的列表，通過它可以明確指定閉包如何捕捉外部變量（使用強引用或弱引用）。
+
+#### **2. Capture List 的語法**
+
+Capture List 是一組在方括號 `[]` 內的變量或常量，通常在閉包的參數列表之前。每個項目都是一個變量名稱後跟一個修飾符（例如 `weak` 或 `unowned`），用來明確指定閉包應該如何捕捉這些變量。
+
+**範例**：
+```swift
+class SomeClass {
+    var value: Int = 0
+}
+
+var instance = SomeClass()
+
+let closure = { [weak instance] in
+    print(instance?.value ?? 0)
+}
 ```
-- @autoclosure 的用途和使用情境？
-- weak & unowned 的差別？
+
+在這個範例中，`instance` 是用 `weak` 捕捉的，這樣可以避免閉包和 `instance` 之間的強引用循環。
+
+#### **3. Capture List 的應用場景**
+
+- **避免強引用循環**：
+  - 當閉包和它捕捉的對象之間形成強引用循環時，對象不會被釋放，導致內存洩漏。使用 Capture List 可以通過捕捉弱引用或無主引用來打破這個循環。
+
+  **範例**：
+  ```swift
+  class ViewController {
+      var buttonTitle: String = "Click me"
+      lazy var buttonAction: () -> Void = { [unowned self] in
+          print(self.buttonTitle)
+      }
+  }
+  ```
+  在這個範例中，`self` 是用 `unowned` 來捕捉的，以避免 `ViewController` 和 `buttonAction` 之間的強引用循環。
+
+- **控制變量捕捉方式**：
+  - 當需要確保變量在閉包執行時不會被釋放或變更時，可以使用 Capture List 強制閉包捕捉一個強引用或特定的值。
+
+  **範例**：
+  ```swift
+  var count = 0
+  let incrementer = { [count] in
+      print("Count is \(count)")
+  }
+  count = 10
+  incrementer() // 輸出：Count is 0
+  ```
+  在這個範例中，`count` 被捕捉為初始值 `0`，即使在閉包外將其更改為 `10`，閉包仍然使用的是當前捕捉時的值。
+
+#### **4. 使用 Capture List 的最佳實踐**
+
+- **避免循環引用**: 當閉包需要捕捉某個對象並且該對象可能會在閉包內被引用時，使用 Capture List 可以防止強引用循環，確保內存能夠被正確釋放。
+- **明確捕捉行為**: 使用 Capture List 可以使捕捉行為變得更清晰，從而提高代碼的可讀性和可預測性。
+
+#### **總結**
+
+- Capture List 是 Swift 中閉包的一個重要特性，用於控制閉包如何捕捉外部變量。
+- 它可以幫助我們避免強引用循環，從而防止內存洩漏。
+- 在涉及到引用類型時，理解並正確使用 Capture List 是確保代碼高效和穩定的關鍵。
+
+</details>
+
+### **問題：如何避免 Retain Cycle？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. Retain Cycle 的定義**
+
+在 Swift 中，當兩個或多個對象之間存在強引用，且它們互相保持對方的引用時，就會導致 `Retain Cycle`，也稱為“強引用循環”。這種情況下，涉及到的對象都無法被釋放，導致內存洩漏。
+
+#### **2. 避免 Retain Cycle 的方法**
+
+- **使用弱引用（`weak`）**:
+  - `weak` 是一種不會增加引用計數的引用。當對象的引用計數降至 0 時，該對象會被釋放，而 `weak` 變量會自動設置為 `nil`。
+
+  **範例**：
+  ```swift
+  class Person {
+      var name: String
+      weak var spouse: Person?
+
+      init(name: String) {
+          self.name = name
+      }
+  }
+
+  var john: Person? = Person(name: "John")
+  var jane: Person? = Person(name: "Jane")
+
+  john?.spouse = jane
+  jane?.spouse = john
+
+  john = nil
+  jane = nil
+  ```
+  在這個範例中，`spouse` 屬性被聲明為 `weak`，因此不會形成強引用循環，`john` 和 `jane` 會在釋放後正確地被回收。
+
+- **使用無主引用（`unowned`）**:
+  - `unowned` 也是一種不會增加引用計數的引用，不同於 `weak`，`unowned` 在對象被釋放後不會設置為 `nil`。因此，如果在對象被釋放後訪問 `unowned` 變量，會導致崩潰。
+
+  **範例**：
+  ```swift
+  class Customer {
+      var name: String
+      var card: CreditCard?
+
+      init(name: String) {
+          self.name = name
+      }
+  }
+
+  class CreditCard {
+      let number: UInt64
+      unowned var customer: Customer
+
+      init(number: UInt64, customer: Customer) {
+          self.number = number
+          self.customer = customer
+      }
+  }
+
+  var john: Customer? = Customer(name: "John")
+  john?.card = CreditCard(number: 1234_5678_9012_3456, customer: john!)
+
+  john = nil
+  ```
+  在這個範例中，`CreditCard` 類中的 `customer` 屬性被聲明為 `unowned`，這樣可以避免循環引用，並且確保在 `Customer` 被釋放時，`CreditCard` 不會保留對它的強引用。
+
+- **使用 `Closure Capture List`**:
+  - 當閉包內部捕捉了外部對象時，應使用 Capture List 明確指定閉包對這些對象的引用方式。通常使用 `weak` 或 `unowned` 來避免強引用循環。
+
+  **範例**：
+  ```swift
+  class ViewController {
+      var title: String = "ViewController"
+      lazy var showTitle: () -> Void = { [weak self] in
+          print(self?.title ?? "No title")
+      }
+  }
+
+  var vc: ViewController? = ViewController()
+  vc?.showTitle()
+  vc = nil
+  ```
+  在這個範例中，使用了 `[weak self]` 捕捉 `self`，這樣可以避免 `ViewController` 和閉包之間形成循環引用，從而防止內存洩漏。
+
+#### **3. 避免 Retain Cycle 的最佳實踐**
+
+- **優先使用 `weak` 引用**: 在多數情況下，當對象之間不應該互相擁有時，應該使用 `weak` 引用。這適用於大多數 delegate、父子層級關係等場景。
+- **在必須確保對象存在時使用 `unowned` 引用**: 當你確信引用的對象在整個應用程序的生命周期內都會存在時，可以使用 `unowned`，這樣可以避免循環引用的同時不需要處理可選值（`Optional`）。
+- **使用 Capture List**: 當閉包內捕捉外部對象時，務必使用 Capture List 來明確指定對象的引用方式，避免形成循環引用。
+
+#### **總結**
+
+- 避免 Retain Cycle 的關鍵在於正確管理對象之間的引用關係。
+- 使用 `weak` 和 `unowned` 來打破強引用循環，並使用 Closure Capture List 來避免閉包引發的引用循環，是保持內存健康的重要手段。
+
+</details>
+
+### **問題：@escaping 的用途和使用情境？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. @escaping 的定義**
+
+在 Swift 中，閉包（Closure）默認是非逃逸（non-escaping）的，這意味著它們必須在函數返回之前執行完畢。如果閉包在函數返回後才被執行，那麼它就是“逃逸的”（escaping）。為了表示一個閉包是逃逸的，需要在閉包的參數類型前面加上 `@escaping` 關鍵字。
+
+#### **2. @escaping 的用途**
+
+`@escaping` 的主要用途是在閉包需要在函數返回後執行時使用。這種情況通常出現在需要將閉包保存起來，稍後在某個異步操作完成後再執行的場景。
+
+#### **3. 使用情境**
+
+- **異步操作**: 
+  - 當你需要在異步操作（如網絡請求、讀寫文件等）完成後執行某個閉包，該閉包通常需要標記為 `@escaping`，因為這些操作會在函數返回後才結束。
+
+  **範例**：
+  ```swift
+  func fetchData(completion: @escaping (String) -> Void) {
+      DispatchQueue.global().async {
+          // 模擬網絡請求
+          let data = "Fetched Data"
+          DispatchQueue.main.async {
+              completion(data)
+          }
+      }
+  }
+
+  fetchData { data in
+      print(data) // 當異步操作完成後，這裡才會被執行
+  }
+  ```
+
+  在這個範例中，`completion` 閉包被標記為 `@escaping`，因為它在 `fetchData` 函數返回後才會執行。
+
+- **將閉包存儲起來供以後使用**: 
+  - 當你需要將閉包存儲在某個屬性或變量中，以便稍後在某個特定時刻執行，它也必須標記為 `@escaping`。
+
+  **範例**：
+  ```swift
+  class TaskManager {
+      var task: (() -> Void)?
+
+      func setTask(_ task: @escaping () -> Void) {
+          self.task = task
+      }
+
+      func executeTask() {
+          task?()
+      }
+  }
+
+  let manager = TaskManager()
+  manager.setTask {
+      print("Task executed")
+  }
+  manager.executeTask() // 輸出：Task executed
+  ```
+
+  在這個範例中，`task` 被保存為 `TaskManager` 的屬性，因此 `task` 閉包需要標記為 `@escaping`。
+
+#### **4. 注意事項**
+
+- **內存管理**: 使用 `@escaping` 時要特別注意內存管理，因為閉包可能會捕捉對象並導致強引用循環（Retain Cycle）。這時候可以使用 `weak` 或 `unowned` 來避免循環引用。
+  
+  **範例**：
+  ```swift
+  class SomeClass {
+      var value: String = "Hello"
+      func performTask(completion: @escaping () -> Void) {
+          DispatchQueue.global().async {
+              [weak self] in
+              print(self?.value ?? "No value")
+              completion()
+          }
+      }
+  }
+  ```
+
+  在這個範例中，使用 `[weak self]` 來避免 `SomeClass` 和閉包之間形成強引用循環。
+
+#### **5. @escaping 的最佳實踐**
+
+- **僅在必要時使用 `@escaping`**: 如果閉包在函數返回之前執行完畢，則不需要使用 `@escaping`。這可以使代碼更加簡潔並減少內存管理的複雜性。
+- **正確處理內存管理**: 在需要捕捉引用類型對象時，使用 `weak` 或 `unowned` 來避免強引用循環，確保內存不會洩漏。
+
+#### **總結**
+
+- `@escaping` 用於標記那些可能在函數返回後執行的閉包，這些閉包通常與異步操作或延遲執行有關。
+- 理解和正確使用 `@escaping` 能夠讓你的 Swift 代碼在處理閉包時更加靈活和安全。
+
+</details>
+
+### **問題：@autoclosure 的用途和使用情境？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. @autoclosure 的定義**
+
+`@autoclosure` 是 Swift 中的一個屬性，用於自動將表達式包裝為閉包。這使得在呼叫函數時，可以省略顯式的閉包語法，而是直接傳入一個表達式。`@autoclosure` 主要用於延遲求值（Lazy Evaluation），即只有在閉包真正被執行時，表達式才會被求值。
+
+#### **2. @autoclosure 的用途**
+
+`@autoclosure` 的主要用途是簡化函數接口，讓函數的使用者可以傳入一個表達式，而不是明確地寫出一個閉包。這通常用於有條件的求值或延遲求值的場景，特別是在處理布爾表達式、斷言和錯誤處理時。
+
+#### **3. 使用情境**
+
+- **簡化布爾表達式的函數調用**:
+  - `@autoclosure` 可以用來簡化布爾條件判斷函數的調用，使代碼更加易讀。
+
+  **範例**：
+  ```swift
+  func check(condition: @autoclosure () -> Bool) {
+      if condition() {
+          print("Condition is true")
+      } else {
+          print("Condition is false")
+      }
+  }
+
+  let isValid = true
+  check(condition: isValid) // 這裡的 `isValid` 被自動包裝為閉包
+  ```
+
+  在這個範例中，`check` 函數接受一個 `@autoclosure` 參數，這樣你可以直接傳入 `isValid` 而不需要明確寫出 `{ isValid }`。
+
+- **斷言或錯誤處理**:
+  - `@autoclosure` 常用於斷言函數中，使得斷言消息或條件在出錯時才會被計算。
+
+  **範例**：
+  ```swift
+  func assert(condition: @autoclosure () -> Bool, message: @autoclosure () -> String) {
+      if !condition() {
+          print("Assertion failed: \(message())")
+      }
+  }
+
+  let number = 5
+  assert(condition: number > 10, message: "Number is too small") // 只有當條件為 false 時，才會計算訊息
+  ```
+
+  在這個範例中，`@autoclosure` 使得 `message` 只有在 `condition` 為 `false` 時才會被計算，避免了不必要的性能開銷。
+
+- **與 `??` 和 `&&`/`||` 等操作符一起使用**:
+  - `@autoclosure` 經常用於實現操作符的函數，例如 Swift 標準庫中 `??` 操作符的實現。
+
+  **範例**：
+  ```swift
+  func ??<T>(optional: T?, defaultValue: @autoclosure () -> T) -> T {
+      switch optional {
+      case .some(let value):
+          return value
+      case .none:
+          return defaultValue()
+      }
+  }
+
+  let name: String? = nil
+  let displayName = name ?? "Default Name" // "Default Name" 只有在 `name` 為 nil 時才會被計算
+  ```
+
+  在這個範例中，`??` 操作符利用 `@autoclosure` 延遲計算默認值，只有在 `optional` 為 `nil` 時才會計算 `defaultValue()`。
+
+#### **4. 注意事項**
+
+- **避免濫用 `@autoclosure`**: 儘管 `@autoclosure` 可以讓代碼更簡潔，但過度使用可能會降低代碼的可讀性，特別是當使用者不了解其工作原理時。
+- **與 `@escaping` 一起使用**: 默認情況下，`@autoclosure` 是非逃逸的（non-escaping），但如果你需要讓自動閉包逃逸，可以使用 `@autoclosure @escaping`。
+
+  **範例**：
+  ```swift
+  func storeClosure(closure: @escaping @autoclosure () -> Bool) {
+      let storedClosure = closure
+      print("Closure stored: \(storedClosure())")
+  }
+
+  let isActive = true
+  storeClosure(closure: isActive)
+  ```
+
+#### **5. @autoclosure 的最佳實踐**
+
+- **合理使用 `@autoclosure` 來簡化函數調用**: 當你的函數需要延遲求值且希望保持接口簡潔時，可以考慮使用 `@autoclosure`。
+- **保持代碼可讀性**: 使用 `@autoclosure` 時，確保代碼的邏輯清晰，以免未來的開發者難以理解閉包是何時執行的。
+
+#### **總結**
+
+- `@autoclosure` 用於將傳入的表達式自動轉換為閉包，常用於延遲求值的場景。
+- 這使得函數接口更加簡潔，但使用時需謹慎，以免降低代碼的可讀性。
+
+</details>
+
+### **問題：`weak` 和 `unowned` 的差別？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. 基本定義**
+
+在 Swift 中，`weak` 和 `unowned` 都是用來解決強引用循環（Retain Cycle）問題的引用類型修飾符。它們用於修飾對象之間的引用，以防止對象無法被釋放，導致內存洩漏。然而，`weak` 和 `unowned` 在使用方式和適用場景上有一些重要的差異。
+
+- **`weak` 引用**：
+  - **定義**：`weak` 是一種可選（Optional）的引用，當所引用的對象被釋放時，`weak` 引用會自動設置為 `nil`。
+  - **特性**：
+    - 必須聲明為可選類型（`Optional`）。
+    - 不增加引用計數。
+    - 適用於引用可能會變為 `nil` 的情況。
+
+- **`unowned` 引用**：
+  - **定義**：`unowned` 是一種非可選（Non-Optional）的引用，當所引用的對象被釋放後，`unowned` 引用不會變為 `nil`，但如果試圖訪問已釋放的對象，會導致運行時錯誤（Crash）。
+  - **特性**：
+    - 不需要聲明為可選類型。
+    - 不增加引用計數。
+    - 適用於引用在其生命週期內始終存在的情況。
+
+#### **2. 使用場景比較**
+
+- **使用 `weak` 的場景**：
+  - **可選引用**：當引用的對象可能在引用存在期間被釋放，需要安全地處理引用變為 `nil` 的情況。
+  - **避免強引用循環**：常見於 delegate 模式中，子對象引用父對象，且父對象不應被子對象強引用。
+
+  **範例**：
+  ```swift
+  class Person {
+      var name: String
+      weak var spouse: Person?
+      
+      init(name: String) {
+          self.name = name
+      }
+  }
+  
+  var john: Person? = Person(name: "John")
+  var jane: Person? = Person(name: "Jane")
+  
+  john?.spouse = jane
+  jane?.spouse = john
+  
+  john = nil
+  jane = nil
+  // 此時 john 和 jane 都會被正確釋放，因為 spouse 是弱引用
+  ```
+
+- **使用 `unowned` 的場景**：
+  - **非可選引用**：當你確信引用的對象在引用存在期間不會被釋放。
+  - **父子對象關係**：父對象持有子對象的強引用，而子對象持有父對象的無主引用，確保子對象不會延長父對象的生命週期。
+
+  **範例**：
+  ```swift
+  class Customer {
+      var name: String
+      var card: CreditCard?
+      
+      init(name: String) {
+          self.name = name
+      }
+  }
+  
+  class CreditCard {
+      let number: UInt64
+      unowned let customer: Customer
+      
+      init(number: UInt64, customer: Customer) {
+          self.number = number
+          self.customer = customer
+      }
+  }
+  
+  var john: Customer? = Customer(name: "John")
+  john?.card = CreditCard(number: 1234_5678_9012_3456, customer: john!)
+  
+  john = nil
+  // 當 john 被設為 nil 時，CreditCard 也會被釋放，因為 customer 是無主引用
+  ```
+
+#### **3. 主要差異點**
+
+| 特性                     | `weak`                                           | `unowned`                                    |
+|------------------------|--------------------------------------------------|----------------------------------------------|
+| **可選性**               | 必須是可選類型（Optional）                           | 非可選類型（Non-Optional）                     |
+| **引用對象釋放後的行為** | 自動設置為 `nil`                                    | 不會設置為 `nil`，試圖訪問會導致崩潰               |
+| **適用場景**             | 引用可能會變為 `nil`，需要安全處理引用的消失           | 引用在生命週期內始終存在，且不會變為 `nil`            |
+| **常見用途**             | Delegate 模式、父子對象中子對象對父對象的引用           | 父子對象中子對象對父對象的無主引用（確保父對象存在）  |
+
+#### **4. 具體範例解析**
+
+- **`weak` 的範例**：
+
+  ```swift
+  class Teacher {
+      var name: String
+      weak var student: Student?
+      
+      init(name: String) {
+          self.name = name
+      }
+  }
+  
+  class Student {
+      var name: String
+      var teacher: Teacher
+      
+      init(name: String, teacher: Teacher) {
+          self.name = name
+          self.teacher = teacher
+      }
+  }
+  
+  var mrSmith: Teacher? = Teacher(name: "Mr. Smith")
+  var alice: Student? = Student(name: "Alice", teacher: mrSmith!)
+  
+  mrSmith?.student = alice
+  
+  mrSmith = nil
+  // 因為 teacher 對 student 是強引用，而 student 對 teacher 是弱引用，mrSmith 被釋放後，teacher 會自動設為 nil，不會造成強引用循環
+  ```
+
+- **`unowned` 的範例**：
+
+  ```swift
+  class Owner {
+      var name: String
+      var vehicle: Vehicle?
+      
+      init(name: String) {
+          self.name = name
+      }
+  }
+  
+  class Vehicle {
+      let model: String
+      unowned let owner: Owner
+      
+      init(model: String, owner: Owner) {
+          self.model = model
+          self.owner = owner
+      }
+  }
+  
+  var owner: Owner? = Owner(name: "Alice")
+  owner?.vehicle = Vehicle(model: "Tesla", owner: owner!)
+  
+  owner = nil
+  // 當 owner 被設為 nil 時，vehicle 也會被釋放，因為 owner 是無主引用
+  ```
+
+#### **5. 使用上的注意事項**
+
+- **選擇合適的引用類型**：
+  - 如果不確定引用對象是否會在引用存在期間被釋放，應選擇 `weak`。
+  - 如果確信引用對象在引用存在期間不會被釋放，並且希望避免可選類型帶來的額外處理，可以選擇 `unowned`。
+
+- **避免使用 `unowned` 引用可變為 `nil` 的對象**：
+  - 使用 `unowned` 引用的對象在引用存在期間應該始終存在，否則會導致運行時錯誤。
+
+- **理解引用週期**：
+  - 在設計類之間的引用關係時，應仔細考慮使用 `weak` 或 `unowned` 來避免強引用循環，確保內存能夠被正確釋放。
+
+#### **6. 總結**
+
+- **`weak`** 和 **`unowned`** 都是用來避免強引用循環的工具，但它們適用於不同的情境。
+- **`weak`** 引用適用於引用可能會變為 `nil` 的情況，並且必須是可選類型。
+- **`unowned`** 引用適用於引用在其生命週期內始終存在的情況，並且不需要是可選類型。
+- 正確選擇和使用這兩種引用類型，有助於有效管理內存，避免內存洩漏和運行時錯誤。
+
+</details>
 
 ## Race Condition
 - Race Condition 什麼時候會發生？怎麼解決？
 
 ## Property Wrapper 說明
-- Property Wrapper 是什麼？有什麼應用場景？
+### **問題：Property Wrapper 是什麼？有什麼應用場景？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+在 Swift 中，`Property Wrapper` 是一種強大的工具，允許你在不改變原有屬性行為的情況下，為屬性添加額外的邏輯或功能。通過使用 `Property Wrapper`，你可以重複使用屬性邏輯，減少代碼重複，並提升代碼的可讀性和可維護性。
+
+#### **1. `Property Wrapper` 的定義**
+
+`Property Wrapper` 是一個使用 `@propertyWrapper` 修飾的結構體或類，它封裝了屬性值的讀取和寫入邏輯。當你應用 `Property Wrapper` 到一個屬性時，該屬性將使用 `Property Wrapper` 提供的邏輯來管理其值。
+
+**範例**：
+```swift
+@propertyWrapper
+struct Capitalized {
+    private var value: String = ""
+
+    var wrappedValue: String {
+        get { value }
+        set { value = newValue.capitalized }
+    }
+}
+
+struct Person {
+    @Capitalized var name: String
+}
+
+var person = Person(name: "john doe")
+print(person.name) // 輸出：John Doe
+```
+
+在這個範例中，`Capitalized` 是一個 `Property Wrapper`，它將字符串的首字母大寫。在 `Person` 結構體中，`@Capitalized` 被應用於 `name` 屬性，因此無論 `name` 被賦予什麼值，最終都會被自動轉換為首字母大寫的形式。
+
+#### **2. `Property Wrapper` 的應用場景**
+
+- **數據校驗與格式化**:
+  - 你可以使用 `Property Wrapper` 自動地對屬性進行數據校驗或格式化。例如，你可以創建一個 `Property Wrapper` 來確保數值屬性永遠不會為負數，或將字符串屬性自動轉換為特定格式。
+
+  **範例**：
+  ```swift
+  @propertyWrapper
+  struct NonNegative {
+      private var value: Int
+
+      init(wrappedValue: Int) {
+          self.value = max(0, wrappedValue)
+      }
+
+      var wrappedValue: Int {
+          get { value }
+          set { value = max(0, newValue) }
+      }
+  }
+
+  struct Account {
+      @NonNegative var balance: Int
+  }
+
+  var account = Account(balance: -10)
+  print(account.balance) // 輸出：0
+  ```
+
+- **數據持久化**:
+  - `Property Wrapper` 可以用來將屬性值與用戶預設、檔案系統或資料庫中的數據同步。例如，使用 `Property Wrapper` 自動將屬性值保存到 `UserDefaults`。
+
+  **範例**：
+  ```swift
+  @propertyWrapper
+  struct UserDefault<T> {
+      let key: String
+      let defaultValue: T
+
+      var wrappedValue: T {
+          get { UserDefaults.standard.object(forKey: key) as? T ?? defaultValue }
+          set { UserDefaults.standard.set(newValue, forKey: key) }
+      }
+  }
+
+  struct Settings {
+      @UserDefault(key: "isDarkMode", defaultValue: false) var isDarkMode: Bool
+  }
+
+  var settings = Settings()
+  settings.isDarkMode = true
+  print(UserDefaults.standard.bool(forKey: "isDarkMode")) // 輸出：true
+  ```
+
+- **行為綁定與依賴注入**:
+  - `Property Wrapper` 還可以用來將依賴項注入到屬性中，或在屬性改變時觸發特定行為。例如，當屬性值改變時自動更新界面，或在屬性設置時觸發數據更新。
+
+  **範例**：
+  ```swift
+  @propertyWrapper
+  struct Logged<T> {
+      private var value: T
+
+      init(wrappedValue: T) {
+          self.value = wrappedValue
+          print("Initial value set to \(wrappedValue)")
+      }
+
+      var wrappedValue: T {
+          get { value }
+          set {
+              print("Value changed from \(value) to \(newValue)")
+              value = newValue
+          }
+      }
+  }
+
+  struct User {
+      @Logged var username: String
+  }
+
+  var user = User(username: "JohnDoe")
+  user.username = "JaneDoe" 
+  // 輸出：
+  // Initial value set to JohnDoe
+  // Value changed from JohnDoe to JaneDoe
+  ```
+
+#### **總結**:
+
+- `Property Wrapper` 提供了一種簡潔而強大的方式來封裝屬性的邏輯，使得屬性的處理更加可重用和一致。
+- 它們在數據校驗、格式化、持久化以及行為綁定等應用場景中非常有用，能顯著提高代碼的可維護性。
+
+透過了解和使用 `Property Wrapper`，你可以創建更乾淨、更具表達力的代碼，並在保持代碼簡潔的同時實現複雜的功能。
+
+</details>
 
 ## Concurrency (async/await)
 - 如何在 Swift 中使用 async/await 處理 Concurrency？
