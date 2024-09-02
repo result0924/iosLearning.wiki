@@ -1055,6 +1055,646 @@ print(person.name) // 輸出：John Doe
 ## 用過 local 資料庫嗎？
 - 你有使用過本地資料庫嗎？使用什麼工具或框架？
 
+### **問題：如何知道面試者了解 Core Data 的流程呢？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. 基本概念**
+
+- **詢問關於 Core Data 的基本概念**：
+  - **什麼是 Core Data？**  
+    確認面試者是否了解 Core Data 是一個對象圖和持久化框架，用於在 iOS 和 macOS 應用中管理模型層數據。
+  - **Core Data 與 SQLite 的區別是什麼？**  
+    檢查面試者是否理解 Core Data 是一個高層次的框架，並且可以在其背後使用 SQLite 作為其存儲引擎。
+
+#### **2. 核心流程的理解**
+
+- **詢問面試者如何在項目中設置 Core Data**：
+  - **如何設置 Core Data Stack？**  
+    評估面試者是否理解 Core Data Stack 的組成部分，如 NSPersistentContainer、NSManagedObjectContext、NSPersistentStoreCoordinator 和 NSManagedObjectModel。
+  - **如何使用 NSManagedObjectContext 來進行數據操作？**  
+    確認面試者是否知道如何使用 NSManagedObjectContext 來插入、刪除、更新和查詢數據。
+
+#### **3. 性能和優化**
+
+- **詢問面試者如何優化 Core Data 的性能**：
+  - **如何優化批量操作？**  
+    確認面試者是否了解批量插入、刪除和更新操作的優化策略，例如使用 `NSBatchInsertRequest` 和 `NSBatchDeleteRequest`。
+  - **如何處理大量數據的查詢？**  
+    評估面試者是否知道如何使用 `NSFetchRequest` 的 `fetchBatchSize`、`predicate` 和 `sortDescriptors` 來進行高效的數據查詢。
+
+#### **4. 數據同步與合併**
+
+- **詢問面試者如何處理數據同步和合併**：
+  - **如何解決多個上下文之間的數據衝突？**  
+    確認面試者是否了解 Core Data 的合併策略，如 `.mergeByPropertyStoreTrump` 或 `.mergeByPropertyObjectTrump`。
+  - **如何實現本地數據與服務器數據的同步？**  
+    評估面試者是否能解釋如何設計本地數據與服務器同步的機制，如使用 `NSManagedObject` 的 `NSMergePolicy` 或手動管理合併。
+
+#### **5. 錯誤處理**
+
+- **詢問面試者如何處理 Core Data 的錯誤**：
+  - **如何處理 Core Data 的錯誤和崩潰？**  
+    評估面試者是否了解如何處理 Core Data 中可能發生的錯誤，例如數據庫損壞、合併衝突等，並能提供有效的錯誤處理策略。
+
+#### **6. 範例問題**
+
+- **實際操作與代碼問題**：
+  - **要求面試者寫一段代碼來插入新數據到 Core Data 中**  
+    這有助於確認面試者是否具備基本的代碼實作能力。
+  - **給出一個場景，要求面試者解釋如何在該場景中設計 Core Data 模型和操作流程**  
+    例如，設計一個筆記應用，需要管理筆記的創建、編輯和刪除操作，並支持數據的同步和合併。
+
+</details>
+
+### **問題：如何使用 `NSManagedObjectContext` 來進行數據操作？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. NSManagedObjectContext 概述**
+
+`NSManagedObjectContext` 是 Core Data 的核心組件之一，它用於管理對象的生命周期和與持久化存儲的交互。通過 `NSManagedObjectContext`，你可以執行以下操作：
+- **插入數據**
+- **查詢數據**
+- **更新數據**
+- **刪除數據**
+- **保存和回滾更改**
+
+#### **2. 插入數據**
+
+要插入新數據，你需要創建一個新的 `NSManagedObject` 實例，設置其屬性，然後將其保存到上下文中。
+
+```swift
+// 獲取 NSEntityDescription 對象
+let entity = NSEntityDescription.entity(forEntityName: "EntityName", in: context)!
+
+// 創建新的 NSManagedObject 實例
+let newObject = NSManagedObject(entity: entity, insertInto: context)
+
+// 設置屬性
+newObject.setValue("Some Value", forKey: "attributeName")
+
+// 保存上下文以持久化數據
+do {
+    try context.save()
+} catch {
+    print("Failed to save context: \(error)")
+}
+```
+
+#### **3. 查詢數據**
+
+使用 `NSFetchRequest` 可以查詢存儲在 Core Data 中的數據。你可以指定實體名稱、過濾條件和排序方式。
+
+```swift
+// 創建 NSFetchRequest 對象
+let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "EntityName")
+
+// 設定過濾條件
+fetchRequest.predicate = NSPredicate(format: "attributeName == %@", "Some Value")
+
+// 設定排序
+fetchRequest.sortDescriptors = [NSSortDescriptor(key: "attributeName", ascending: true)]
+
+do {
+    let results = try context.fetch(fetchRequest)
+    for result in results {
+        // 處理查詢結果
+    }
+} catch {
+    print("Failed to fetch data: \(error)")
+}
+```
+
+#### **4. 更新數據**
+
+要更新數據，首先需要查詢到對象，然後修改其屬性，最後保存上下文。
+
+```swift
+// 查詢數據
+let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "EntityName")
+fetchRequest.predicate = NSPredicate(format: "attributeName == %@", "Some Value")
+
+do {
+    let results = try context.fetch(fetchRequest)
+    if let objectToUpdate = results.first {
+        // 更新屬性
+        objectToUpdate.setValue("New Value", forKey: "attributeName")
+        
+        // 保存上下文
+        try context.save()
+    }
+} catch {
+    print("Failed to update data: \(error)")
+}
+```
+
+#### **5. 刪除數據**
+
+刪除數據的過程包括查詢要刪除的對象，從上下文中刪除對象，然後保存上下文。
+
+```swift
+// 查詢數據
+let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "EntityName")
+fetchRequest.predicate = NSPredicate(format: "attributeName == %@", "Some Value")
+
+do {
+    let results = try context.fetch(fetchRequest)
+    if let objectToDelete = results.first {
+        // 刪除對象
+        context.delete(objectToDelete)
+        
+        // 保存上下文
+        try context.save()
+    }
+} catch {
+    print("Failed to delete data: \(error)")
+}
+```
+
+#### **6. 保存和回滾更改**
+
+- **保存更改**：使用 `context.save()` 來持久化上下文中的所有更改。
+- **回滾更改**：如果需要撤銷更改，可以使用 `context.rollback()`。
+
+```swift
+// 保存上下文
+do {
+    try context.save()
+} catch {
+    print("Failed to save context: \(error)")
+    // 若需要，可以進行回滾
+    context.rollback()
+}
+```
+
+#### **7. 使用批量操作**
+
+對於大規模數據操作，使用 `NSBatchInsertRequest` 和 `NSBatchDeleteRequest` 可以提高性能。
+
+- **批量插入**：
+
+```swift
+let batchInsertRequest = NSBatchInsertRequest(entity: entity, objects: objectsArray)
+do {
+    let result = try context.execute(batchInsertRequest) as? NSBatchInsertResult
+    // 處理結果
+} catch {
+    print("Failed to execute batch insert: \(error)")
+}
+```
+
+- **批量刪除**：
+
+```swift
+let batchDeleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)
+do {
+    let result = try context.execute(batchDeleteRequest) as? NSBatchDeleteResult
+    // 處理結果
+} catch {
+    print("Failed to execute batch delete: \(error)")
+}
+```
+
+這些操作和技巧將幫助你有效地使用 `NSManagedObjectContext` 進行數據操作，從而確保數據的管理和持久化符合應用需求。
+
+</details>
+
+### **問題：如何解決多個上下文之間的數據衝突？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. 多個上下文中的數據衝突**
+
+在使用 Core Data 時，如果應用中存在多個 `NSManagedObjectContext` 實例，它們之間可能會發生數據衝突。這種情況通常發生在以下情境中：
+- 多個上下文同時修改相同的數據對象。
+- 一個上下文的更改尚未保存，而另一個上下文已經對相同對象進行了修改。
+
+#### **2. 解決衝突的策略**
+
+以下是幾種解決多個上下文之間數據衝突的策略：
+
+- **合併策略**：Core Data 提供了幾種合併策略，可以在上下文之間同步數據時解決衝突。
+
+  - **NSMergePolicy**：`NSManagedObjectContext` 可以設置合併策略，處理在合併時的數據衝突。
+
+    ```swift
+    let context = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+    context.mergePolicy = NSMergePolicy.mergeByPropertyStoreTrump
+    ```
+
+    常見的合併策略有：
+    - **`mergeByPropertyStoreTrump`**：使用來自持久化存儲的數據來覆蓋上下文中的數據。
+    - **`mergeByPropertyObjectTrump`**：使用上下文中的數據來覆蓋來自持久化存儲的數據。
+    - **`mergeByPropertyObjectTrump`**：使用上下文中的數據來覆蓋來自持久化存儲的數據。
+
+- **手動合併**：在某些情況下，你可能需要手動解決衝突，例如當數據複雜或者需要根據特定業務邏輯進行處理時。
+
+  - **手動合併步驟**：
+    1. **檢測衝突**：使用 `NSManagedObjectContext` 的 `updatedObjects` 或 `deletedObjects` 屬性來檢查已更改的對象。
+    2. **處理衝突**：根據應用需求決定使用哪一個版本的數據，並手動更新上下文中的對象。
+    3. **保存上下文**：在合併數據後，保存上下文以持久化更改。
+
+- **使用通知**：Core Data 提供了通知機制，讓你能夠在上下文合併時進行自定義操作。
+
+  - **使用通知的步驟**：
+    1. **監聽通知**：
+       ```swift
+       NotificationCenter.default.addObserver(self, selector: #selector(handleContextDidSave), name: .NSManagedObjectContextDidSave, object: nil)
+       ```
+    2. **處理通知**：
+       ```swift
+       @objc func handleContextDidSave(notification: Notification) {
+           guard let context = notification.object as? NSManagedObjectContext else { return }
+           if context != self.context {
+               self.context.mergeChanges(fromContextDidSave: notification)
+           }
+       }
+       ```
+
+#### **3. 合併上下文的使用示例**
+
+以下是一個示例，展示如何在多個上下文之間合併數據：
+
+```swift
+let parentContext = NSManagedObjectContext(concurrencyType: .privateQueueConcurrencyType)
+let childContext = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+childContext.parent = parentContext
+
+// 設置合併策略
+childContext.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
+parentContext.mergePolicy = NSMergePolicy.mergeByPropertyStoreTrump
+
+// 在 childContext 中進行操作
+childContext.perform {
+    let newObject = NSEntityDescription.insertNewObject(forEntityName: "EntityName", into: childContext)
+    newObject.setValue("Some Value", forKey: "attributeName")
+
+    do {
+        try childContext.save() // 保存 childContext 的更改
+    } catch {
+        print("Failed to save child context: \(error)")
+    }
+}
+
+// 在 parentContext 中進行操作
+parentContext.perform {
+    let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "EntityName")
+    
+    do {
+        let results = try parentContext.fetch(fetchRequest)
+        // 處理 parentContext 的數據
+    } catch {
+        print("Failed to fetch data: \(error)")
+    }
+}
+```
+
+#### **4. 優化合併**
+
+- **定期合併**：確保定期合併上下文中的更改，以減少衝突的發生。
+- **使用背景上下文**：在背景線程中進行數據處理，然後將更改合併到主上下文中，以提升性能和響應性。
+
+通過以上策略和示例，你可以有效地處理多個上下文之間的數據衝突，確保數據的一致性和完整性。
+
+</details>
+
+### **問題：如何實現本地數據與服務器數據的同步？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. 同步的基本概念**
+
+實現本地數據與服務器數據的同步通常涉及以下步驟：
+- **獲取數據**：從服務器獲取最新的數據。
+- **合併數據**：將從服務器獲取的數據與本地存儲的數據進行合併。
+- **處理衝突**：如果服務器和本地數據之間存在衝突，則需要解決這些衝突。
+- **更新本地數據**：將合併後的數據更新到本地存儲中。
+
+#### **2. 設計同步機制**
+
+在設計同步機制時，可以考慮以下方法：
+
+- **全量同步**：每次從服務器獲取所有數據，然後完全覆蓋本地數據。
+  - **優點**：實現簡單，適合數據量較小的情況。
+  - **缺點**：數據傳輸量大，效率較低。
+
+- **增量同步**：只獲取自上次同步以來有變更的數據。
+  - **優點**：數據傳輸量小，效率較高。
+  - **缺點**：需要追蹤數據的變更，實現相對複雜。
+
+#### **3. 實現增量同步的步驟**
+
+1. **服務器端設計**：
+   - **時間戳**：服務器端應該能夠提供每條數據的最後修改時間戳。
+   - **變更記錄**：服務器端應該能夠記錄數據的變更，包括創建、更新和刪除操作。
+
+2. **客戶端設計**：
+   - **儲存上次同步時間**：在本地儲存上次成功同步的時間。
+   - **發送同步請求**：將上次同步時間作為參數，向服務器請求自上次同步以來的變更數據。
+
+3. **處理同步數據**：
+   - **合併數據**：根據服務器返回的數據更新本地數據。如果本地數據和服務器數據之間存在衝突，則根據業務邏輯進行合併。
+   - **更新本地存儲**：將合併後的數據更新到本地存儲（如 Core Data）。
+
+4. **同步實現示例**
+
+以下是一個使用 Core Data 進行增量同步的示例：
+
+```swift
+// 1. 獲取上次同步的時間戳
+let lastSyncDate = UserDefaults.standard.object(forKey: "lastSyncDate") as? Date ?? Date.distantPast
+
+// 2. 向服務器發送同步請求
+let url = URL(string: "https://api.example.com/sync?lastModified=\(lastSyncDate.timeIntervalSince1970)")!
+let task = URLSession.shared.dataTask(with: url) { data, response, error in
+    guard let data = data, error == nil else {
+        print("Failed to fetch data from server: \(String(describing: error))")
+        return
+    }
+    
+    // 3. 處理從服務器返回的數據
+    do {
+        if let json = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any],
+           let records = json["records"] as? [[String: Any]] {
+            
+            // 使用背景上下文進行數據操作
+            let backgroundContext = NSManagedObjectContext(concurrencyType: .privateQueueConcurrencyType)
+            backgroundContext.parent = mainContext
+            
+            backgroundContext.perform {
+                for record in records {
+                    // 根據 record 更新本地數據
+                    let id = record["id"] as! String
+                    let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "EntityName")
+                    fetchRequest.predicate = NSPredicate(format: "id == %@", id)
+                    
+                    let results = try? backgroundContext.fetch(fetchRequest)
+                    let managedObject: NSManagedObject
+                    
+                    if let existingObject = results?.first {
+                        managedObject = existingObject
+                    } else {
+                        // 如果對象不存在，則創建新的對象
+                        managedObject = NSEntityDescription.insertNewObject(forEntityName: "EntityName", into: backgroundContext)
+                    }
+                    
+                    // 設置對象屬性
+                    managedObject.setValue(record["attribute"] as? String, forKey: "attributeName")
+                }
+                
+                // 4. 保存數據
+                do {
+                    try backgroundContext.save()
+                    try mainContext.save()
+                    
+                    // 更新上次同步時間
+                    UserDefaults.standard.set(Date(), forKey: "lastSyncDate")
+                } catch {
+                    print("Failed to save context: \(error)")
+                }
+            }
+        }
+    } catch {
+        print("Failed to parse server response: \(error)")
+    }
+}
+task.resume()
+```
+
+#### **4. 處理衝突**
+
+- **優先策略**：根據業務需求選擇合適的衝突解決策略，如使用最新的數據覆蓋舊的數據，或者根據數據的來源選擇優先級。
+
+- **用戶介面**：在某些情況下，可能需要通知用戶選擇如何解決衝突，例如在數據編輯衝突時提供選項。
+
+通過以上步驟，你可以實現有效的本地數據與服務器數據同步，確保應用中的數據始終保持最新和一致。
+
+</details>
+
+### **問題：Core Data 中的關聯 (Relationships)**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. Core Data 中的關聯類型**
+
+Core Data 支持多種類型的關聯，用於建模實體之間的關係。主要包括以下幾種：
+
+- **一對一關聯（One-to-One Relationship）**：一個實體只關聯到另一個實體。
+- **一對多關聯（One-to-Many Relationship）**：一個實體關聯到多個實體。
+- **多對多關聯（Many-to-Many Relationship）**：多個實體相互關聯，每個實體可以關聯到多個其他實體。
+
+#### **2. 一對一關聯（One-to-One Relationship）**
+
+一對一關聯表示一個實體對象只能關聯到另一個實體對象，反之亦然。例如，一個 `Person` 實體可以有一個 `Passport` 實體。
+
+- **設置一對一關聯**：
+  1. 在 Core Data 模型編輯器中，選擇兩個實體。
+  2. 添加一個關聯，並設置其 "Destination" 為另一個實體。
+  3. 設置關聯的 "Type" 為 "To One" 並且勾選 "Optional" 或 "Required" 根據需求設定。
+
+- **使用示例**：
+  ```swift
+  let person = NSEntityDescription.insertNewObject(forEntityName: "Person", into: context) as! Person
+  let passport = NSEntityDescription.insertNewObject(forEntityName: "Passport", into: context) as! Passport
+  
+  person.passport = passport
+  passport.owner = person
+  
+  do {
+      try context.save()
+  } catch {
+      print("Failed to save context: \(error)")
+  }
+  ```
+
+#### **3. 一對多關聯（One-to-Many Relationship）**
+
+一對多關聯表示一個實體對象可以關聯到多個實體對象。例如，一個 `Author` 實體可以有多個 `Book` 實體。
+
+- **設置一對多關聯**：
+  1. 在 Core Data 模型編輯器中，選擇主要實體。
+  2. 添加一個關聯，並設置其 "Destination" 為另一個實體。
+  3. 設置關聯的 "Type" 為 "To Many" 並設置 "Inverse" 關聯。
+
+- **使用示例**：
+  ```swift
+  let author = NSEntityDescription.insertNewObject(forEntityName: "Author", into: context) as! Author
+  let book1 = NSEntityDescription.insertNewObject(forEntityName: "Book", into: context) as! Book
+  let book2 = NSEntityDescription.insertNewObject(forEntityName: "Book", into: context) as! Book
+  
+  author.addToBooks(book1)
+  author.addToBooks(book2)
+  
+  book1.author = author
+  book2.author = author
+  
+  do {
+      try context.save()
+  } catch {
+      print("Failed to save context: \(error)")
+  }
+  ```
+
+#### **4. 多對多關聯（Many-to-Many Relationship）**
+
+多對多關聯表示多個實體對象可以相互關聯。例如，`Student` 實體和 `Course` 實體之間的關聯。
+
+- **設置多對多關聯**：
+  1. 在 Core Data 模型編輯器中，選擇兩個實體。
+  2. 添加兩個關聯，並設置其 "Destination" 為對方實體。
+  3. 設置關聯的 "Type" 為 "To Many" 並設置 "Inverse" 關聯。
+
+- **使用示例**：
+  ```swift
+  let student = NSEntityDescription.insertNewObject(forEntityName: "Student", into: context) as! Student
+  let course = NSEntityDescription.insertNewObject(forEntityName: "Course", into: context) as! Course
+  
+  student.addToCourses(course)
+  course.addToStudents(student)
+  
+  do {
+      try context.save()
+  } catch {
+      print("Failed to save context: \(error)")
+  }
+  ```
+
+#### **5. 設置關聯的屬性**
+
+關聯通常包括兩個主要屬性：
+- **Inverse Relationship**：每個關聯應該有一個對應的反向關聯，以確保數據一致性和完整性。例如，在一對多關聯中，`Author` 對 `Book` 的關聯應該有一個對應的反向關聯。
+- **Optionality**：設置關聯是否為可選，這將決定是否必須存在關聯對象。
+
+#### **6. 使用 NSFetchRequest 進行關聯查詢**
+
+- **查詢具有關聯的對象**：
+  ```swift
+  let fetchRequest = NSFetchRequest<Person>(entityName: "Person")
+  fetchRequest.predicate = NSPredicate(format: "passport != nil")
+  
+  do {
+      let personsWithPassport = try context.fetch(fetchRequest)
+      for person in personsWithPassport {
+          print("Person with passport: \(person)")
+      }
+  } catch {
+      print("Failed to fetch data: \(error)")
+  }
+  ```
+
+通過理解和使用 Core Data 中的關聯，你可以有效地設計和操作複雜的數據模型，確保數據的一致性和完整性。
+
+</details>
+
+### **問題：Core Data 的遷移（Migration）**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. 遷移的基本概念**
+
+遷移（Migration）是在 Core Data 中指的是當你的數據模型（`NSManagedObjectModel`）發生變更時，將舊的數據模型中的數據遷移到新的數據模型中的過程。這是數據持久化的一個重要部分，以確保應用更新數據模型結構時能夠保留現有的數據。
+
+#### **2. 遷移的類型**
+
+Core Data 支持以下幾種遷移類型：
+
+- **輕量級遷移（Lightweight Migration）**：當數據模型的變更比較簡單時，Core Data 可以自動處理這些變更，而無需手動干預。這包括添加新的屬性、刪除屬性或簡單的屬性類型更改。
+
+- **手動遷移（Manual Migration）**：當數據模型變更較為複雜時，輕量級遷移可能無法處理。這時需要手動創建遷移映射（Mapping Model）來處理更複雜的數據結構變更。
+
+#### **3. 輕量級遷移（Lightweight Migration）**
+
+輕量級遷移非常簡單，通常只需確保 `NSPersistentStoreCoordinator` 在創建 `NSPersistentStore` 時設置適當的選項。
+
+- **設置輕量級遷移**：
+  ```swift
+  let options = [
+      NSMigratePersistentStoresAutomaticallyOption: true,
+      NSInferMappingModelAutomaticallyOption: true
+  ]
+  
+  do {
+      let persistentStoreCoordinator = NSPersistentStoreCoordinator(managedObjectModel: model)
+      try persistentStoreCoordinator.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: storeURL, options: options)
+  } catch {
+      print("Failed to add persistent store: \(error)")
+  }
+  ```
+
+#### **4. 手動遷移（Manual Migration）**
+
+如果你的模型變更需要手動遷移，你需要創建一個遷移映射模型並使用 `NSMigrationManager` 進行遷移。
+
+- **創建遷移映射模型**：
+  1. 在 Xcode 中，選擇你的 `.xcdatamodeld` 文件。
+  2. 點擊 `Editor` -> `Add Mapping Model`，創建新的遷移映射模型。
+  3. 在映射模型中，指定源模型和目標模型，並設置屬性映射規則。
+
+- **執行手動遷移**：
+  ```swift
+  let sourceModel = NSManagedObjectModel(contentsOf: sourceModelURL)
+  let destinationModel = NSManagedObjectModel(contentsOf: destinationModelURL)
+  let mappingModel = NSMappingModel(from: nil, forSourceModel: sourceModel!, destinationModel: destinationModel!)
+  
+  let migrationManager = NSMigrationManager(sourceModel: sourceModel!, destinationModel: destinationModel!)
+  
+  do {
+      try migrationManager.migrateStore(from: sourceStoreURL, sourceType: NSSQLiteStoreType, options: nil, with: mappingModel, toDestinationURL: destinationStoreURL, destinationType: NSSQLiteStoreType, destinationOptions: nil)
+  } catch {
+      print("Failed to migrate store: \(error)")
+  }
+  ```
+
+#### **5. 常見遷移問題**
+
+- **模型版本不匹配**：確保在進行遷移時，源模型和目標模型的版本是正確的。
+- **屬性類型變更**：如果屬性類型變更較為複雜，需要在映射模型中進行詳細配置。
+- **關聯變更**：關聯的變更可能需要在映射模型中進行額外配置，以處理對象之間的關聯變化。
+
+#### **6. 自動遷移的限制**
+
+- **複雜變更**：如果變更過於複雜，如修改屬性類型或進行數據重組，輕量級遷移可能無法處理這些變更，需要手動遷移。
+- **測試**：在正式部署遷移之前，務必在測試環境中進行充分測試，確保遷移過程不會損壞數據。
+
+#### **7. 遷移示例**
+
+以下是一個遷移示例，演示如何設置 Core Data 遷移選項：
+
+```swift
+func setupCoreDataStack() {
+    let modelURL = Bundle.main.url(forResource: "Model", withExtension: "momd")!
+    let model = NSManagedObjectModel(contentsOf: modelURL)!
+    let storeURL = applicationDocumentsDirectory.appendingPathComponent("DataModel.sqlite")
+    
+    let options = [
+        NSMigratePersistentStoresAutomaticallyOption: true,
+        NSInferMappingModelAutomaticallyOption: true
+    ]
+    
+    let coordinator = NSPersistentStoreCoordinator(managedObjectModel: model)
+    do {
+        try coordinator.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: storeURL, options: options)
+    } catch {
+        print("Failed to initialize the application's saved data: \(error)")
+    }
+    
+    let context = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+    context.persistentStoreCoordinator = coordinator
+}
+```
+
+通過了解和使用 Core Data 中的遷移，你可以在數據模型更改時保護和保留現有數據，確保應用的數據一致性和完整性。
+
+</details>
+
+
 ## Callback 設計
 - 你如何決定使用 closure 或 delegate 作為 callback？
 
@@ -1377,7 +2017,56 @@ head.next = Node(value: 2)
 </details>
 
 ## 離線功能設計
-- 如果要實現離線功能，你會如何設計？
+### **問題：如果要實現離線功能，你會如何設計？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. 確定離線功能需求**
+
+實現離線功能的設計需要根據應用的具體需求來確定，這通常包括：
+- 哪些數據需要在離線狀態下訪問？
+- 離線期間用戶能執行哪些操作？
+- 這些操作如何與服務器進行同步？
+
+#### **2. 選擇適當的本地存儲技術**
+
+為了在沒有網絡的情況下保留數據，你需要選擇一個適當的本地存儲技術。常見選擇包括：
+
+- **Core Data**：適合結構化數據存儲，支持對象關係圖和查詢功能。
+- **Realm**：類似於 Core Data，但更易用且性能更佳，適合複雜數據結構。
+- **SQLite**：低層次的數據庫解決方案，適合需要手動管理數據庫結構和查詢的情況。
+- **UserDefaults**：適合存儲小量的鍵值對數據，通常用於存儲簡單的設置或標誌位。
+- **文件存儲**：適合存儲較大且不常變動的數據，例如圖片或文件。
+
+#### **3. 數據同步與衝突解決策略**
+
+在離線模式下，用戶可能會對數據進行修改，這就需要一個有效的數據同步機制來確保數據的正確性和一致性：
+
+- **本地隊列**：將用戶的離線操作保存在本地隊列中，當網絡恢復時自動執行這些操作。
+- **背景同步**：應用進入前台或後台時自動與服務器同步數據。
+- **衝突解決策略**：當離線修改與線上數據產生衝突時，可以根據時間戳、用戶優先權或其他業務邏輯來解決衝突。
+
+#### **4. 用戶體驗的設計**
+
+為了提升用戶在離線模式下的體驗，你應該考慮以下設計：
+
+- **離線提示**：當應用處於離線狀態時，應明確告知用戶，如在 UI 中顯示「目前處於離線狀態」的提示。
+- **緩存機制**：緩存最近訪問過的數據，允許用戶在無網絡的情況下仍然可以查看這些數據。
+- **增量同步**：當網絡恢復時，只同步改變過的數據，以減少流量消耗和同步時間。
+
+#### **5. 範例設計**
+
+假設你正在設計一個筆記應用，該應用支持用戶在離線時編輯和查看筆記：
+
+1. **存儲方式**：使用 Core Data 來存儲筆記數據，因為它支持複雜的對象圖和查詢。
+2. **數據同步**：當用戶創建或編輯筆記時，將這些操作記錄到本地的「同步隊列」中。應用恢復網絡連接後，自動將隊列中的操作同步到服務器。
+3. **衝突解決**：如果用戶在線上和離線期間都編輯了同一筆記，則根據編輯時間或用戶手動選擇來解決衝突。
+4. **用戶體驗**：當用戶處於離線狀態時，顯示「離線模式」的提示，並允許用戶查看本地緩存的筆記。當應用重新連接網絡後，自動進行數據同步。
+
+這種設計可以確保應用在無網絡時仍能正常運行，並且在網絡恢復後能夠自動同步數據，提供無縫的用戶體驗。
+
+</details>
 
 ## mutating 和 lazy 的使用時機
 - 什麼時候會使用 mutating？什麼時候會使用 lazy？
