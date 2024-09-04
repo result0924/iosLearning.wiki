@@ -2068,6 +2068,90 @@ head.next = Node(value: 2)
 
 </details>
 
+### **問題：在 iOS 不同 App 溝通的方式**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. URL Schemes**
+
+- **簡介**：URL Schemes 是 iOS 應用之間通信的常用方式之一，允許應用通過特定的 URL 調用其他應用，並可以傳遞數據。
+- **應用場景**：打開另一個應用並執行特定操作，例如打開地圖應用並導航到指定地點。
+- **實現方式**：
+  1. 在應用的 `Info.plist` 中定義自定義的 URL Scheme。
+  2. 使用 `UIApplication.shared.open(URL)` 在應用內部調用另一個應用。
+  
+  ```swift
+  if let url = URL(string: "otherAppScheme://somePath") {
+      UIApplication.shared.open(url)
+  }
+  ```
+
+#### **2. Universal Links**
+
+- **簡介**：Universal Links 是更現代的應用間通信方式，它允許應用通過 HTTP 或 HTTPS 連結打開指定的應用，並且如果應用未安裝，連結將會打開對應的網頁。
+- **應用場景**：分享可打開應用或網頁的連結，在不同情境下打開相應的內容。
+- **實現方式**：
+  1. 配置應用的 Associated Domains，在 `Info.plist` 中添加對應的 Associated Domain 條目。
+  2. 在應用的後端服務上設置 Apple App Site Association 文件，指定 Universal Links 的對應處理邏輯。
+
+#### **3. App Extensions**
+
+- **簡介**：App Extensions 允許開發者將應用的一部分功能擴展到其他應用或 iOS 系統功能中，例如分享擴展、今日擴展（Today Extension）。
+- **應用場景**：在用戶從其他應用中分享內容時，直接利用該應用的擴展處理分享內容。
+- **實現方式**：
+  1. 創建 App Extension Target，如 Share Extension。
+  2. 在 Extension 的 `ViewController` 中實現相應的邏輯來處理數據。
+
+#### **4. UIPasteboard**
+
+- **簡介**：UIPasteboard 是 iOS 中的剪貼板，用於在應用之間傳遞簡單的數據，如文字、圖片、URL 等。
+- **應用場景**：用戶在一個應用中複製文本，然後切換到另一個應用並粘貼該文本。
+- **實現方式**：
+  1. 使用 `UIPasteboard.general` 讀取和寫入數據。
+  
+  ```swift
+  let pasteboard = UIPasteboard.general
+  pasteboard.string = "Copied text"
+  ```
+
+#### **5. Keychain 共享（Keychain Sharing）**
+
+- **簡介**：Keychain 共享允許同一開發者帳戶下的多個應用共享敏感數據，如登入憑證。
+- **應用場景**：同一開發者的多個應用之間共享用戶憑證或其他敏感數據。
+- **實現方式**：
+  1. 在每個需要共享數據的應用中啟用 Keychain Sharing。
+  2. 使用帶有共享訪問組（Access Group）的 `Keychain` API 來讀寫數據。
+
+#### **6. Darwin Notifications**
+
+- **簡介**：Darwin Notifications 是一種低層次的方式，用於在同一個設備上的不同應用或系統組件之間傳遞通知。
+- **應用場景**：在不同的應用間傳遞通知，而不需要經過網絡或持久化存儲。
+- **實現方式**：
+  1. 使用 `CFNotificationCenterPostNotification` 發送通知。
+  2. 使用 `CFNotificationCenterAddObserver` 註冊通知觀察者。
+
+  ```swift
+  CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), CFNotificationName("com.example.notification" as CFString), nil, nil, true)
+  ```
+
+#### **7. Shared Group Container**
+
+- **簡介**：共享組容器允許多個應用程序共享文件和數據，這些應用必須屬於同一個應用組（App Group）。
+- **應用場景**：多個應用之間共享文件、用戶設置或其他持久化數據。
+- **實現方式**：
+  1. 在應用中配置 App Groups。
+  2. 使用 `FileManager` 和 `UserDefaults` 的共享容器來訪問共享數據。
+
+  ```swift
+  let sharedDefaults = UserDefaults(suiteName: "group.com.example.appgroup")
+  sharedDefaults?.set("Shared data", forKey: "sharedKey")
+  ```
+
+通過這些不同的技術，你可以實現 iOS 應用之間的多種通信方式，根據具體需求選擇最合適的方式。
+
+</details>
+
 ## mutating 和 lazy 的使用時機
 - 什麼時候會使用 mutating？什麼時候會使用 lazy？
 
