@@ -1696,7 +1696,109 @@ func setupCoreDataStack() {
 
 
 ## Callback 設計
-- 你如何決定使用 closure 或 delegate 作為 callback？
+### **問題：如何決定使用 Closure 或 Delegate 作為 Callback？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+在 iOS 開發中，Closure 和 Delegate 是常用的回調機制。選擇使用哪一個主要取決於場景的複雜性、回調的頻率和靈活性需求。
+
+#### **1. Closure**
+
+**Closure** 是一個匿名函數，可以捕捉並儲存上下文變量，用於簡單而即時的回調場景。
+
+##### **使用場景：**
+
+- **簡單的回調需求**：當你只需要一個單一且輕量級的回調，Closure 是理想的選擇。
+- **短期回調**：像網絡請求、按鈕點擊等一次性的操作。
+- **輕鬆傳遞和處理數據**：使用 Closure 作為回調更直觀，適合傳遞小量數據。
+
+##### **範例**：
+```swift
+func fetchData(completion: @escaping (Result<Data, Error>) -> Void) {
+    // 執行網絡請求，完成後回調
+    completion(.success(Data()))
+}
+```
+
+##### **優點**：
+- 更加簡潔，適合簡單場景。
+- 可以立即使用，不需要額外的協定設計。
+- 更加靈活，允許在函數結構內定義和使用。
+
+##### **缺點**：
+- 不適合處理多個回調場景。
+- 如果不小心使用過多，會增加代碼的複雜性，難以維護。
+
+#### **2. Delegate**
+
+**Delegate** 是一種設計模式，適合處理多個事件回調或者長期的回調場景。Delegate 通常是通過協定（Protocol）來實現。
+
+##### **使用場景：**
+
+- **多個回調需求**：當一個對象需要回調多個事件，例如 `UITableViewDelegate` 會有多種不同的操作。
+- **長期回調**：適用於需要持續不斷交互的對象，像用戶交互、數據源代理等。
+- **組件間解耦**：透過 Delegate 讓兩個組件之間的耦合性降低，符合面向對象設計的原則。
+
+##### **範例**：
+```swift
+protocol DataDelegate: AnyObject {
+    func didFetchData(_ data: Data)
+}
+
+class DataFetcher {
+    weak var delegate: DataDelegate?
+    
+    func fetchData() {
+        // 假設資料已取得
+        let data = Data()
+        delegate?.didFetchData(data)
+    }
+}
+```
+
+##### **優點**：
+- 適合處理多個回調事件。
+- 清晰的結構，特別是在 MVC、MVVM 等設計模式中常用。
+- 有利於代碼的可讀性和可維護性。
+
+##### **缺點**：
+- 需要額外的協定定義，並實現相關方法。
+- 代碼量較多，對於一些簡單的回調來說可能顯得過於繁瑣。
+
+#### **3. 如何選擇？**
+
+- **簡單單次回調**：如果只需要執行一個簡單的回調任務，如網絡請求完成，Closure 是更好的選擇，因為它簡單且不需要額外的協定設計。
+- **複雜且多次回調**：當你有多個回調事件需要處理，或是需要與一個對象持續交互，Delegate 更為合適，因為它結構更清晰，適合處理多個回調方法。
+- **長期對象間溝通**：當需要不同對象長期通信時，Delegate 更適合因為它減少了對象之間的強耦合，並且更容易管理和維護。
+
+#### **範例比較**
+
+Closure 範例：
+```swift
+func performAction(completion: @escaping (Bool) -> Void) {
+    // 執行動作，完成後回調
+    completion(true)
+}
+```
+
+Delegate 範例：
+```swift
+protocol ActionDelegate: AnyObject {
+    func actionCompleted(success: Bool)
+}
+
+class ActionPerformer {
+    weak var delegate: ActionDelegate?
+    
+    func performAction() {
+        // 執行動作
+        delegate?.actionCompleted(success: true)
+    }
+}
+```
+
+</details>
 
 ## Xcode 分析工具
 - 你有使用過什麼 Xcode Analyze 工具？（例如 Zombie,…etc）
@@ -1717,7 +1819,86 @@ func setupCoreDataStack() {
 
 ## UnitTest / UITest
 - 你會寫 UnitTest 或 UITest 嗎？  
-- Mock 和 Stub 之間有什麼差別？
+### **問題：Unit Test 中 Mock 和 Stub 之間有什麼差別？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+在單元測試中，**Mock** 和 **Stub** 都是用來替代真實對象的測試替身，但它們的使用目的和方式略有不同。
+
+#### **1. Stub**
+
+**Stub** 是一個提供固定輸出或行為的對象，它用來替代某些依賴對象，並返回預定義的結果。Stub 通常不會對被測對象的交互進行驗證，它僅僅是用來返回測試所需的數據。
+
+##### **應用場景**：
+- 當你需要某個依賴對象返回特定數據，但不關心它的內部邏輯時，可以使用 Stub。
+- 簡單的例子是，模擬一個 API 的返回結果，無論如何調用，都返回相同的結果。
+
+##### **範例**：
+```swift
+class UserServiceStub: UserServiceProtocol {
+    func getUserData() -> User {
+        // 返回一個預定義的用戶對象
+        return User(name: "Stub User", age: 30)
+    }
+}
+
+// 測試時注入 Stub
+let stubService = UserServiceStub()
+let viewModel = UserViewModel(userService: stubService)
+XCTAssertEqual(viewModel.userName, "Stub User")
+```
+
+##### **特點**：
+- **作用**：為測試提供固定的數據，不驗證交互。
+- **主要用途**：簡化測試環境，減少測試的依賴。
+
+#### **2. Mock**
+
+**Mock** 是一個模擬對象，不僅可以提供固定數據，還能記錄與其交互的細節，以便在測試中驗證這些交互是否符合預期。Mock 更加靈活，允許你設置預期行為並驗證具體的調用次數、參數等。
+
+##### **應用場景**：
+- 當你不僅需要驗證方法的結果，還需要驗證與其他對象的交互（如方法調用次數、參數等）時，使用 Mock 更合適。
+- 常見的場景是模擬網絡請求是否被正確發送，或檢查某些依賴對象的操作是否被正確執行。
+
+##### **範例**：
+```swift
+class UserServiceMock: UserServiceProtocol {
+    var getUserDataCalled = false
+    
+    func getUserData() -> User {
+        getUserDataCalled = true
+        return User(name: "Mock User", age: 25)
+    }
+}
+
+// 測試時使用 Mock
+let mockService = UserServiceMock()
+let viewModel = UserViewModel(userService: mockService)
+viewModel.loadUserData()
+
+XCTAssertTrue(mockService.getUserDataCalled, "UserService should have been called.")
+```
+
+##### **特點**：
+- **作用**：記錄交互細節並提供數據。
+- **主要用途**：驗證對象間的交互是否正確。
+
+#### **3. 差異總結**
+
+| **特徵**           | **Stub**                             | **Mock**                              |
+|-------------------|-------------------------------------|--------------------------------------|
+| **行為**          | 返回固定的數據                       | 記錄交互並可以返回數據                 |
+| **驗證交互**      | 不驗證交互                           | 可以驗證與對象的交互                   |
+| **使用場景**      | 測試時只需要固定結果                 | 測試時需要驗證交互行為和結果            |
+| **複雜度**        | 較簡單，僅返回預定義數據             | 較複雜，需要設置期望行為並驗證交互       |
+
+#### **4. 選擇指南**
+
+- **使用 Stub**：當只需要特定數據或結果，不關心如何調用這些對象時。
+- **使用 Mock**：當你需要驗證對象之間的交互，例如方法是否被正確調用、調用次數、傳遞的參數等。
+
+</details>
 
 ## Debug 方法
 - 你如何進行 Debug？
@@ -2153,7 +2334,75 @@ head.next = Node(value: 2)
 </details>
 
 ## mutating 和 lazy 的使用時機
-- 什麼時候會使用 mutating？什麼時候會使用 lazy？
+### **問題：什麼時候會使用 `mutating`？什麼時候會使用 `lazy`？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. `mutating`**
+
+`mutating` 是用在 **值類型**（如 `struct` 或 `enum`）的方法上，當你需要修改這個值類型的屬性時，必須將方法聲明為 `mutating`。
+
+##### **應用場景：**
+- 當需要在 **結構體** 或 **枚舉** 的方法中修改實例的屬性值或自己時，使用 `mutating`。
+- 例如結構體的默認行為是不可變的，這意味著你不能在方法中改變自身的屬性。如果你需要修改，就必須使用 `mutating` 關鍵字。
+
+##### **範例**：
+```swift
+struct Counter {
+    var count = 0
+    
+    mutating func increment() {
+        count += 1
+    }
+}
+
+var counter = Counter()
+counter.increment()  // 因為使用了 mutating，方法內可以修改 counter 的 count 屬性
+```
+
+##### **特點**：
+- **修改值類型的實例**：由於 `struct` 和 `enum` 是值類型，修改它們的屬性或方法需要使用 `mutating`。
+- **允許在方法內變更自身屬性**：如果你希望值類型的屬性可以在方法中改變，那麼這個方法必須標記為 `mutating`。
+
+#### **2. `lazy`**
+
+`lazy` 是用來延遲初始化一個屬性的，只有當該屬性第一次被訪問時，才會被實例化。這對於那些計算昂貴或需要大量內存的屬性來說非常有用。
+
+##### **應用場景：**
+- 當你有些屬性不需要馬上初始化，或者初始化的成本比較高，希望在真正使用時再初始化。
+- 尤其適合那些需要依賴其他屬性才能確定值的情況，或需要延遲執行以提高性能的情境。
+
+##### **範例**：
+```swift
+class DataManager {
+    lazy var data = loadData()
+    
+    func loadData() -> [String] {
+        // 假設這個方法很耗時
+        return ["Data1", "Data2", "Data3"]
+    }
+}
+
+let manager = DataManager()
+// data 只有在第一次被訪問時才會調用 loadData 方法
+print(manager.data)
+```
+
+##### **特點**：
+- **延遲初始化**：當一個屬性不一定在每次對象創建時都會用到，可以使用 `lazy` 來避免不必要的開銷。
+- **存儲屬性**：`lazy` 只能用於類型的 **存儲屬性**，不能用於常量或計算屬性。
+
+#### **3. 差異總結**
+
+| **特徵**           | **`mutating`**                             | **`lazy`**                              |
+|-------------------|-------------------------------------------|-----------------------------------------|
+| **使用對象**      | 值類型 (`struct`, `enum`) 的方法            | 延遲初始化的存儲屬性                    |
+| **行為**          | 允許方法修改自身屬性或值類型實例            | 只有在第一次被訪問時才會初始化          |
+| **使用場景**      | 當需要在方法內改變結構體或枚舉的屬性時     | 當初始化屬性代價高且可能不會馬上使用時  |
+| **應用舉例**      | 計算型方法，增減值等                      | 大型數據加載、依賴其他屬性的屬性初始化   |
+
+</details>
 
 ## TableView 性能優化
 - 如果你發現 TableView 卡頓，你會如何檢查並改善性能？
