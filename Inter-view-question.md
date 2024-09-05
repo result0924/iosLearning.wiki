@@ -907,7 +907,100 @@ let closure = { [weak instance] in
 </details>
 
 ## Race Condition
-- Race Condition 什麼時候會發生？怎麼解決？
+### **問題：Race Condition 什麼時候會發生？怎麼解決？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. Race Condition 是什麼？**
+
+Race Condition 是一種 **並發問題**，當多個執行緒同時訪問和修改共享資源時，如果訪問和修改的順序未被正確控制，可能導致不一致的或不正確的結果。
+
+##### **發生時機：**
+- Race Condition 發生於多個執行緒（或進程） **同時** 存取同一個資源（如變數、資料結構、文件等），而未被正確同步的情況下。
+- 特別是在 **多線程編程** 中，如果兩個或多個線程競爭同一資源，並且順序不確定，這會導致資源處於競爭狀態，進而出現 Race Condition。
+
+##### **舉例：**
+假設有一個共享變數 `count`，兩個執行緒都試圖對它進行增減操作。如果兩個執行緒同時讀取該變數並執行加法操作，最後的結果可能是不正確的。
+
+```swift
+var count = 0
+
+DispatchQueue.global().async {
+    count += 1 // 線程 A 增加 count
+}
+
+DispatchQueue.global().async {
+    count += 1 // 線程 B 增加 count
+}
+
+// 結果可能不會是我們預期的 2，而是 1，甚至是 0
+```
+
+#### **2. 如何解決 Race Condition？**
+
+解決 Race Condition 的關鍵在於 **正確同步** 多個執行緒對共享資源的訪問。這可以通過使用同步機制來避免多個線程同時修改共享資源。以下是一些常見的解決方法：
+
+##### **2.1 使用互斥鎖 (Mutex)**
+互斥鎖是最常見的並發控制工具，它允許一次只有一個線程進入臨界區（即對共享資源的訪問區域）。當一個線程獲得互斥鎖，其他線程就必須等待，直到鎖被釋放。
+
+```swift
+var count = 0
+let lock = NSLock()
+
+DispatchQueue.global().async {
+    lock.lock()
+    count += 1  // 線程 A 獲得鎖，進行操作
+    lock.unlock()
+}
+
+DispatchQueue.global().async {
+    lock.lock()
+    count += 1  // 線程 B 獲得鎖，進行操作
+    lock.unlock()
+}
+```
+
+##### **2.2 使用串行隊列 (Serial Queue)**
+串行隊列保證任務按順序執行，從而避免 Race Condition。當多個任務被提交到同一個串行隊列時，它們會依次執行，避免了同時訪問共享資源的問題。
+
+```swift
+var count = 0
+let serialQueue = DispatchQueue(label: "com.example.serialQueue")
+
+serialQueue.async {
+    count += 1 // 線程 A 在串行隊列中執行
+}
+
+serialQueue.async {
+    count += 1 // 線程 B 也在串行隊列中執行
+}
+```
+
+##### **2.3 使用原子操作 (Atomic Operations)**
+原子操作是無需加鎖即可保證操作完整性的操作，它們通常是針對簡單變數的操作。Swift 中可以使用 `OSAtomicIncrement` 等函數來實現原子操作，但現在更推薦使用 `DispatchQueue.sync` 或 `NSLock` 等同步機制。
+
+##### **2.4 使用 `DispatchQueue.sync`**
+`DispatchQueue.sync` 會同步執行任務，確保對共享資源的訪問是有序且不會產生 Race Condition。
+
+```swift
+var count = 0
+let queue = DispatchQueue(label: "com.example.syncQueue")
+
+queue.sync {
+    count += 1
+}
+
+queue.sync {
+    count += 1
+}
+```
+
+#### **3. 總結**
+- **Race Condition 發生時機**：當多個線程同時訪問和修改共享資源而沒有同步控制時。
+- **解決方法**：使用互斥鎖、串行隊列、原子操作或 `DispatchQueue.sync` 等同步機制來保證多線程之間的正確性。
+
+</details>
 
 ## Property Wrapper 說明
 ### **問題：Property Wrapper 是什麼？有什麼應用場景？**
@@ -1904,7 +1997,93 @@ XCTAssertTrue(mockService.getUserDataCalled, "UserService should have been calle
 - 你如何進行 Debug？
 
 ## Objective-C 和 Swift 的差異
-- Objective-C 和 Swift 有什麼差別？
+### **問題：Objective-C 和 Swift 有什麼差別？**
+
+<details>
+  <summary>點擊查看答案</summary>
+
+#### **1. 語言特性**
+- **Objective-C**：是一種基於 C 語言的面向對象編程語言，擁有動態語言特性。它大量使用了指針和動態消息傳遞。
+- **Swift**：是 Apple 為 iOS 和 macOS 開發的一種現代化語言，具有強類型檢查、內存安全和表達能力。Swift 在語法上更簡潔，安全性更高。
+
+#### **2. 語法簡潔性**
+- **Objective-C** 語法冗長，尤其是在方法調用上需要明確寫出參數名稱和類型。例如：
+  
+  ```objc
+  [myObject doSomethingWithParam1:param1 param2:param2];
+  ```
+  
+- **Swift** 語法簡潔並且更接近現代語言的風格，強調可讀性：
+  
+  ```swift
+  myObject.doSomething(param1: param1, param2: param2)
+  ```
+
+#### **3. 內存管理**
+- **Objective-C** 使用的是 ARC（Automatic Reference Counting），但開發者仍需處理一些手動內存管理的情況，並且 Objective-C 使用 `retain` 和 `release` 來管理對象的生命週期。
+- **Swift** 也使用 ARC 進行內存管理，但 Swift 對內存管理的處理更加自動化，減少了手動處理內存的需求，並且通過結構體（值類型）進一步提高了內存安全性。
+
+#### **4. 類型安全**
+- **Objective-C** 是動態語言，很多操作可以在運行時執行，因此會引入一定的風險，例如消息傳遞給 `nil` 對象。
+- **Swift** 是靜態語言，強調類型安全和內存安全，所有變量都必須在編譯時指定類型，防止運行時出現不正確的類型問題。
+
+#### **5. 可選型與空值**
+- **Objective-C** 沒有內建的可選型支援，使用 `nil` 表示空值，但如果不小心傳遞 `nil`，可能會導致程序崩潰。
+- **Swift** 則引入了可選型（Optional），允許變量可以有值或為 `nil`，並通過安全的解包機制來防止空值崩潰。
+
+  ```swift
+  var name: String? // 可選型
+  ```
+
+#### **6. 動態 vs 靜態調度**
+- **Objective-C** 使用動態消息傳遞，即方法調用在運行時決定。這提供了靈活性，但也增加了風險。
+- **Swift** 則大多數情況下是靜態調度，方法的調用和分派在編譯時就已確定，因此性能更高，錯誤檢測也更加完善。
+
+#### **7. 互操作性**
+- **Objective-C** 和 **Swift** 可以相互操作，可以在 Swift 中調用 Objective-C 的代碼，也可以在 Objective-C 中調用 Swift 的代碼，這使得現有的 Objective-C 項目能夠逐步轉換為 Swift。
+
+#### **8. 並發模型**
+- **Objective-C** 使用的是 GCD（Grand Central Dispatch）來進行並發處理，並且可以使用 `@synchronized` 等關鍵字來處理同步問題。
+- **Swift** 在 Swift 5.5 引入了 **Concurrency**，提供了 `async`/`await` 和 Actors，讓並發編程更加簡潔且避免 Race Condition。
+
+#### **9. 語言發展與社區支持**
+- **Objective-C** 是一個相對老舊的語言，最早於 1980 年代發展。隨著 Swift 的推出，它的發展逐漸減緩。
+- **Swift** 是一個快速發展的語言，有著活躍的社區支持和不斷更新的版本，是 Apple 強烈推動的現代語言。
+
+#### **範例對比**
+
+**Objective-C 範例**：
+```objc
+@interface Person : NSObject
+@property (nonatomic, strong) NSString *name;
+- (void)sayHello;
+@end
+
+@implementation Person
+- (void)sayHello {
+    NSLog(@"Hello, %@", self.name);
+}
+@end
+```
+
+**Swift 範例**：
+```swift
+class Person {
+    var name: String
+    init(name: String) {
+        self.name = name
+    }
+    func sayHello() {
+        print("Hello, \(name)")
+    }
+}
+```
+
+#### **總結**
+- **Swift** 更現代、安全，語法簡潔，強類型系統帶來更好的編譯時檢查，適合開發新的 iOS 應用。
+- **Objective-C** 更靈活，適合維護舊項目或需要與已有 Objective-C 庫互操作的情境。
+
+</details>
 
 ## class 和 struct 的差異
 ### **問題：在 iOS 中，值類型 (Value Types) 和參考類型 (Reference Types) 有什麼不同？**
